@@ -178,6 +178,39 @@ body {
 }
 .result-val { font-size: 14px; font-weight: 700; color: var(--text-dark); }
 
+
+/* ── RESULT：最後一頁（T-090 追加，2026-12-11）── */
+.res-hero { text-align:center; margin: 4px 0 14px; }
+.res-spark { font-size: 34px; line-height: 1; margin-bottom: 6px; animation: floaty 2.4s ease-in-out infinite; }
+.res-hero-sub { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+.res-card { border: 2px solid var(--green-light); box-shadow: 0 6px 20px rgba(45,106,79,.12); }
+.path-wrap { width:100%; max-width:400px; background:var(--white); border:1.5px solid var(--border); border-radius:16px; padding:18px 10px 14px; margin-bottom:16px; }
+.path-title { font-size:12px; color:var(--text-soft); text-align:center; margin-bottom:16px; letter-spacing:.06em; }
+.path { display:flex; justify-content:space-between; }
+.pn { flex:1; position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.pn::before { content:''; position:absolute; top:13px; left:-50%; width:100%; height:3px; background:var(--border); z-index:0; }
+.pn:first-child::before { display:none; }
+.pn.pass::before, .pn.goal::before { background:var(--green-light); }
+.pdot { position:relative; z-index:1; width:28px; height:28px; border-radius:50%; background:var(--green-faint); border:2px solid var(--border); color:var(--text-soft); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.pn.pass .pdot { background:var(--green-pale); border-color:var(--green-light); color:var(--green-deep); }
+.pn.goal .pdot { background:var(--green-deep); border-color:var(--green-deep); color:var(--white); transform:scale(1.25); box-shadow:0 0 0 5px rgba(116,198,157,.35); animation:pulse 1.8s ease-in-out infinite; }
+.plab { font-size:10.5px; line-height:1.35; color:var(--text-soft); margin-top:7px; padding:0 1px; }
+.pn.goal .plab, .pn.pass .plab { color:var(--text-dark); font-weight:700; }
+.pflag { margin-top:5px; font-size:10px; font-weight:700; color:var(--white); background:var(--green-deep); border-radius:10px; padding:2px 7px; white-space:nowrap; }
+.gift-box { width:100%; max-width:400px; background:linear-gradient(135deg,#1B4332,#2D6A4F); color:var(--white); border-radius:18px; padding:18px 20px; margin-bottom:16px; }
+.gift-tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); border-radius:20px; padding:3px 12px; margin-bottom:10px; }
+.gift-box ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.gift-box li { font-size:14px; line-height:1.6; color:rgba(255,255,255,.92); }
+.gift-box li b { color:var(--green-light); }
+.cta-bar { position:sticky; bottom:0; width:100%; max-width:440px; padding:14px 20px 18px; margin-top:auto; background:linear-gradient(to top, var(--bg) 70%, rgba(245,251,247,0)); display:flex; flex-direction:column; align-items:center; }
+.send-btn.cta { background:linear-gradient(135deg,#2D6A4F,#40916C); font-size:17px; padding:17px 12px; box-shadow:0 8px 22px rgba(45,106,79,.35); animation: breathe 2.2s ease-in-out infinite; margin-bottom:6px; }
+.send-btn.cta.sent { animation:none; background:var(--green-light); box-shadow:none; }
+.cta-sub { font-size:12px; color:var(--text-soft); text-align:center; }
+@keyframes pulse { 0%,100% { box-shadow:0 0 0 5px rgba(116,198,157,.35); } 50% { box-shadow:0 0 0 9px rgba(116,198,157,.12); } }
+@keyframes breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.025); } }
+@keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .res-spark, .pn.goal .pdot, .send-btn.cta { animation:none; } }
+
 /* ── MILESTONE 2 ENDING ── */
 .ms2-box {
   width: 100%; max-width: 400px;
@@ -362,8 +395,12 @@ body {
     </div>
     <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
   </div>
-  <div class="step-q">你的個人養髮檔案</div>
-  <div class="result-summary">
+  <div class="res-hero">
+    <div class="res-spark">✨</div>
+    <div class="step-q" style="margin-bottom:6px">你的專屬養髮路徑<br>準備好了</div>
+    <div class="res-hero-sub">只差最後一步，Eva 就能照你的狀況陪你走</div>
+  </div>
+  <div class="result-summary res-card">
     <div class="result-row">
       <div class="result-key">我最大的困擾</div>
       <div class="result-val" id="r-problem">—</div>
@@ -373,8 +410,22 @@ body {
       <div class="result-val" id="r-ms">—</div>
     </div>
   </div>
-  <button class="send-btn" id="send-btn" onclick="sendResult()">傳送結果給顧問</button>
-  <p id="send-note" style="max-width:400px;font-size:14px;color:var(--green-deep);text-align:center;margin:6px 0 0;"></p>
+  <div class="path-wrap">
+    <div class="path-title">你的養髮路徑</div>
+    <div class="path" id="path"></div>
+  </div>
+  <div class="gift-box">
+    <div class="gift-tag">傳送之後，你會收到</div>
+    <ul>
+      <li>📘 <b>依你的狀況準備的專屬養髮指南電子書</b></li>
+      <li>💬 <b>養髮顧問 Eva</b> 一對一陪你走到你想要的改變</li>
+    </ul>
+  </div>
+  <div class="cta-bar">
+    <button class="send-btn cta" id="send-btn" onclick="sendResult()">傳給 Eva，領我的專屬電子書 ✨</button>
+    <p class="cta-sub" id="cta-sub">只要輕輕一按，不用打字</p>
+    <p id="send-note" style="max-width:400px;font-size:14px;color:var(--green-deep);text-align:center;margin:6px 0 0;"></p>
+  </div>
 </div>
 
 <!-- Step 5：里程碑 2 鼓勵 -->
@@ -449,8 +500,10 @@ function goStep(n) {
     document.getElementById('r-ms').textContent = MILESTONES[selectedMS];
     const sb = document.getElementById('send-btn');
     sb.classList.remove('sent');
-    sb.textContent = '傳送結果給顧問';
+    sb.textContent = CTA_TEXT;
     document.getElementById('send-note').textContent = '';
+    document.getElementById('cta-sub').style.display = '';
+    renderPath();
     showScreen('s-result');
   }
 }
@@ -471,6 +524,16 @@ function selectMS(idx) {
   document.getElementById('btn-step3').classList.add('show');
 }
 
+const CTA_TEXT = '傳給 Eva，領我的專屬電子書 ✨';
+const PATH_NAMES = ['頭皮透氣','掉髮減少','頭髮變強韌','長出小細毛','髮縫縮小','養髮成功'];
+function renderPath() {
+  const el = document.getElementById('path');
+  el.innerHTML = PATH_NAMES.map((n, i) =>
+    `<div class="pn ${i < selectedMS ? 'pass' : ''} ${i === selectedMS ? 'goal' : ''}">` +
+    `<div class="pdot">${i + 1}</div><div class="plab">${n}</div>` +
+    (i === selectedMS ? '<div class="pflag">你的目標</div>' : '') + `</div>`).join('');
+}
+
 async function sendResult() {
   const btn = document.getElementById('send-btn');
   if (btn.classList.contains('sent') || btn.dataset.busy) return;
@@ -487,8 +550,10 @@ async function sendResult() {
     btn.classList.add('sent');
     btn.textContent = '已傳給顧問 ✅';
     note.textContent = '請回到聊天室，我會幫你看看～';
+    document.getElementById('cta-sub').style.display = 'none';
   } else {
     btn.textContent = '再開一次聊天室';
+    document.getElementById('cta-sub').style.display = 'none';
     note.textContent = '打開 LINE 後記得按傳送，顧問才收得到喔';
   }
 }
