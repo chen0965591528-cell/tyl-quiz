@@ -6,331 +6,141 @@
 <title>TYL 產品知識測驗</title>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap');
+:root{--green-deep:#24573F;--green-mid:#3C8A66;--green-light:#74C69D;--green-pale:#DDF2E4;--green-faint:#F3FAF5;--gold:#B8935A;--gold-pale:#F6EEDF;--red-light:#FDEDED;--red-mid:#D95C5C;--text-dark:#1B2E22;--text-mid:#4A6355;--text-soft:#7A9A88;--border:#D3E8DA;--white:#fff;--bg:#F7FBF8;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Noto Sans TC',sans-serif;background:radial-gradient(900px 420px at 50% -120px,#E3F4E9 0%,rgba(247,251,248,0) 70%),var(--bg);color:var(--text-dark);min-height:100vh;overflow-x:hidden;}
+.screen{display:none;flex-direction:column;align-items:center;min-height:100vh;padding:26px 20px 40px;}
+.screen.active{display:flex;animation:enter .45s ease both;}
+@keyframes enter{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.wrap{width:100%;max-width:400px;}
+.brandbar{width:100%;max-width:400px;display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--green-deep);}
+.logo svg{width:24px;height:24px;}
+.secure{font-size:11px;color:var(--text-soft);}
 
-  :root {
-    --green-deep: #2D6A4F;
-    --green-mid: #40916C;
-    --green-light: #74C69D;
-    --green-pale: #D8F3DC;
-    --green-faint: #F0FAF3;
-    --red-light: #FFE8E8;
-    --red-mid: #E05252;
-    --text-dark: #1B2E22;
-    --text-mid: #4A6355;
-    --text-soft: #7A9A88;
-    --border: #C8E6D4;
-    --white: #FFFFFF;
-    --bg: #F5FBF7;
-  }
+.eva{display:flex;align-items:center;gap:12px;}
+.eva-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2D6A4F,#74C69D);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Noto Serif TC',serif;font-weight:700;font-size:20px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--green-light);flex:none;}
+.eva-name{font-weight:700;font-size:14px;}
+.eva-role{font-size:11.5px;color:var(--text-soft);margin-top:1px;}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* intro */
+.intro-card{width:100%;max-width:400px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px 22px 24px;box-shadow:0 14px 40px rgba(36,87,63,.10);}
+.intro-title{font-family:'Noto Serif TC',serif;font-size:26px;font-weight:700;line-height:1.45;margin:20px 0 10px;}
+.intro-title em{font-style:normal;color:var(--green-mid);}
+.intro-sub{font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:20px;}
+.info-row{display:flex;gap:10px;margin-bottom:22px;}
+.info-chip{flex:1;background:var(--green-faint);border:1px solid var(--border);border-radius:14px;padding:12px 6px;text-align:center;}
+.info-chip-num{font-family:'Noto Serif TC',serif;font-size:21px;font-weight:700;color:var(--green-deep);}
+.info-chip-lbl{font-size:11.5px;color:var(--text-soft);margin-top:2px;}
+.start-btn{width:100%;background:linear-gradient(135deg,#24573F,#3C8A66);color:#fff;border:none;border-radius:16px;font-size:16px;font-weight:700;font-family:inherit;padding:16px;cursor:pointer;box-shadow:0 8px 20px rgba(36,87,63,.28);}
+.fine{font-size:11.5px;color:var(--text-soft);text-align:center;margin-top:12px;}
 
-  body {
-    font-family: 'Noto Sans TC', sans-serif;
-    background: var(--bg);
-    color: var(--text-dark);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+/* quiz */
+#quiz{justify-content:flex-start;}
+.steps{display:flex;gap:6px;margin-bottom:10px;}
+.sdot{flex:1;height:5px;border-radius:3px;background:var(--green-pale);transition:background .3s;}
+.sdot.done{background:linear-gradient(90deg,var(--green-mid),var(--green-light));}
+.sdot.cur{background:var(--green-light);}
+.topbar-row{display:flex;justify-content:space-between;margin-bottom:26px;}
+.topbar-label{font-size:12px;color:var(--text-soft);letter-spacing:.04em;}
+.topbar-count{font-size:12px;font-weight:700;color:var(--green-mid);}
+.q-section-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:14px;}
+.tag-dht{background:var(--gold-pale);color:#8A6A38;}
+.tag-use{background:var(--green-pale);color:var(--green-deep);}
+.q-text{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;line-height:1.6;margin-bottom:24px;}
+.opts{display:flex;flex-direction:column;gap:14px;}
+.opt{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:16px 16px;display:flex;align-items:flex-start;gap:14px;cursor:pointer;transition:all .18s;-webkit-user-select:none;user-select:none;box-shadow:0 3px 10px rgba(36,87,63,.04);}
+.opt:active{transform:scale(.985);}
+.opt.locked{pointer-events:none;}
+.opt.sel-correct{background:linear-gradient(180deg,#fff,#EAF7EF);border-color:var(--green-mid);box-shadow:0 8px 20px rgba(60,138,102,.18);}
+.opt.sel-wrong{background:var(--red-light);border-color:var(--red-mid);}
+.opt.reveal{background:#EAF7EF;border-color:var(--green-mid);}
+.opt.locked:not(.sel-correct):not(.sel-wrong):not(.reveal){opacity:.55;}
+.opt-key{width:28px;height:28px;border-radius:50%;flex:none;background:var(--green-faint);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text-soft);margin-top:1px;}
+.opt.sel-correct .opt-key,.opt.reveal .opt-key{background:var(--green-mid);border-color:var(--green-mid);color:#fff;}
+.opt.sel-wrong .opt-key{background:var(--red-mid);border-color:var(--red-mid);color:#fff;}
+.opt-main{font-size:14.5px;font-weight:500;line-height:1.6;}
+.opt-sub{font-size:12px;color:var(--text-soft);margin-top:4px;line-height:1.55;}
+.feedback{display:none;margin:18px 0 0;padding:16px 18px;border-radius:16px;font-size:13.5px;line-height:1.85;}
+.feedback.show{display:block;animation:enter .35s ease both;}
+.feedback .fb-title{font-weight:700;font-size:14px;margin-bottom:4px;}
+.feedback.correct{background:#EAF7EF;color:var(--green-deep);}
+.feedback.wrong{background:#FFF6EC;color:#7A5A2B;}
+.next-btn{display:none;width:100%;margin:22px 0 0;background:linear-gradient(135deg,#24573F,#3C8A66);color:#fff;border:none;border-radius:15px;font-size:16px;font-weight:700;font-family:inherit;padding:16px;cursor:pointer;box-shadow:0 8px 20px rgba(36,87,63,.25);}
+.next-btn.show{display:block;}
 
-  /* ── SCREENS ── */
-  .screen { display: none; flex-direction: column; min-height: 100vh; }
-  .screen.active { display: flex; }
-
-  /* ── INTRO SCREEN ── */
-  #intro {
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1.5rem 3rem;
-    text-align: center;
-    background: var(--white);
-  }
-
-  .brand-mark {
-    width: 72px; height: 72px;
-    background: var(--green-pale);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 1.5rem;
-  }
-  .brand-mark svg { width: 36px; height: 36px; }
-
-  .intro-label {
-    font-size: 11px; font-weight: 700; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--green-mid);
-    margin-bottom: .6rem;
-  }
-  .intro-title {
-    font-size: 24px; font-weight: 700; color: var(--text-dark);
-    line-height: 1.3; margin-bottom: .75rem;
-  }
-  .intro-sub {
-    font-size: 14px; color: var(--text-mid); line-height: 1.7;
-    margin-bottom: 2rem; max-width: 300px; margin-left: auto; margin-right: auto;
-  }
-
-  .info-row {
-    display: flex; gap: 10px; margin-bottom: 2.5rem; width: 100%; max-width: 340px;
-  }
-  .info-chip {
-    flex: 1; background: var(--green-faint);
-    border: 1px solid var(--border);
-    border-radius: 10px; padding: .75rem .5rem; text-align: center;
-  }
-  .info-chip-num { font-size: 20px; font-weight: 700; color: var(--green-deep); }
-  .info-chip-lbl { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
-
-  .start-btn {
-    width: 100%; max-width: 340px;
-    background: var(--green-deep); color: var(--white);
-    border: none; border-radius: 14px;
-    font-size: 16px; font-weight: 700; font-family: inherit;
-    padding: 16px; cursor: pointer;
-    transition: background .15s, transform .1s;
-  }
-  .start-btn:active { background: var(--green-mid); transform: scale(.98); }
-
-  /* ── QUIZ SCREEN ── */
-  #quiz { background: var(--bg); padding-bottom: 2rem; }
-
-  .quiz-topbar {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 1.25rem .75rem;
-    position: sticky; top: 0; z-index: 10;
-  }
-  .topbar-row {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: .6rem;
-  }
-  .topbar-label { font-size: 12px; font-weight: 700; color: var(--green-mid); letter-spacing: .06em; }
-  .topbar-count { font-size: 12px; color: var(--text-soft); }
-
-  .progress-track {
-    height: 4px; background: var(--green-pale); border-radius: 2px; overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%; background: var(--green-mid); border-radius: 2px;
-    transition: width .4s ease;
-  }
-
-  .q-wrap { padding: 1.5rem 1.25rem 1rem; }
-
-  .q-section-tag {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 11px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase;
-    padding: 3px 10px; border-radius: 20px;
-    margin-bottom: 1rem;
-  }
-  .tag-dht { background: #EEF0FE; color: #3C3489; }
-  .tag-use { background: var(--green-pale); color: var(--green-deep); }
-
-  .q-number { font-size: 11px; color: var(--text-soft); margin-bottom: .4rem; }
-  .q-text {
-    font-size: 17px; font-weight: 700; color: var(--text-dark);
-    line-height: 1.5; margin-bottom: 1.25rem;
-  }
-
-  .opts { display: flex; flex-direction: column; gap: 8px; }
-
-  .opt {
-    background: var(--white);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    display: flex; align-items: flex-start; gap: 10px;
-    cursor: pointer;
-    transition: border-color .15s, background .15s, transform .1s;
-    -webkit-user-select: none; user-select: none;
-  }
-  .opt:active { transform: scale(.985); }
-  .opt.locked { pointer-events: none; }
-  .opt.sel-correct { background: #EBF7F0; border-color: var(--green-mid); }
-  .opt.sel-wrong   { background: var(--red-light); border-color: var(--red-mid); }
-  .opt.reveal      { background: #EBF7F0; border-color: var(--green-mid); }
-
-  .opt-key {
-    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
-    background: var(--green-faint); border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700; color: var(--text-soft);
-    margin-top: 1px;
-  }
-  .opt.sel-correct .opt-key { background: var(--green-mid); border-color: var(--green-mid); color: #fff; }
-  .opt.sel-wrong   .opt-key { background: var(--red-mid); border-color: var(--red-mid); color: #fff; }
-  .opt.reveal      .opt-key { background: var(--green-mid); border-color: var(--green-mid); color: #fff; }
-
-  .opt-body {}
-  .opt-main { font-size: 14px; font-weight: 500; color: var(--text-dark); line-height: 1.5; }
-  .opt-sub  { font-size: 12px; color: var(--text-soft); margin-top: 2px; line-height: 1.4; }
-
-  .feedback {
-    display: none;
-    margin: 10px 0 0;
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-size: 13px; line-height: 1.65;
-    border-left: 3px solid;
-  }
-  .feedback.show { display: block; }
-  .feedback.correct { border-color: var(--green-mid); background: #EBF7F0; color: var(--green-deep); }
-  .feedback.wrong   { border-color: var(--red-mid); background: var(--red-light); color: #7A2020; }
-
-  .next-btn {
-    display: none;
-    width: calc(100% - 2.5rem);
-    margin: 1rem 1.25rem 0;
-    background: var(--green-deep); color: var(--white);
-    border: none; border-radius: 12px;
-    font-size: 15px; font-weight: 700; font-family: inherit;
-    padding: 14px; cursor: pointer;
-    transition: background .15s, transform .1s;
-  }
-  .next-btn.show { display: block; }
-  .next-btn:active { transform: scale(.98); }
-
-  /* ── RESULT SCREEN ── */
-  #result {
-    align-items: center;
-    justify-content: flex-start;
-    padding: 2.5rem 1.5rem 3rem;
-    background: var(--white);
-  }
-
-  .result-icon {
-    width: 80px; height: 80px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 1.5rem; font-size: 36px;
-  }
-  .icon-great { background: var(--green-pale); }
-  .icon-ok    { background: #FFF8E1; }
-  .icon-low   { background: var(--red-light); }
-
-  .result-pct {
-    font-size: 52px; font-weight: 700; color: var(--text-dark);
-    text-align: center; line-height: 1;
-  }
-  .result-verdict {
-    font-size: 15px; font-weight: 700; color: var(--green-mid);
-    text-align: center; margin: .5rem 0 1.5rem;
-  }
-
-  .result-grid {
-    display: grid; grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px; width: 100%; max-width: 340px; margin-bottom: 1.5rem;
-  }
-  .result-cell {
-    background: var(--green-faint); border: 1px solid var(--border);
-    border-radius: 10px; padding: .75rem .5rem; text-align: center;
-  }
-  .result-cell-num { font-size: 22px; font-weight: 700; }
-  .result-cell-lbl { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
-  .num-c { color: var(--green-mid); }
-  .num-w { color: var(--red-mid); }
-  .num-t { color: var(--text-dark); }
-
-  .result-msg {
-    width: 100%; max-width: 340px;
-    background: var(--green-faint); border: 1px solid var(--border);
-    border-radius: 12px; padding: 1rem 1.1rem;
-    font-size: 13px; color: var(--text-mid); line-height: 1.7;
-    margin-bottom: 1.5rem;
-  }
-
-  .notify-btn {
-    width: 100%; max-width: 340px;
-    background: var(--green-deep); color: var(--white);
-    border: none; border-radius: 14px;
-    font-size: 15px; font-weight: 700; font-family: inherit;
-    padding: 15px; cursor: pointer; margin-bottom: 10px;
-    transition: background .15s; display: flex;
-    align-items: center; justify-content: center; gap: 8px;
-  }
-  .notify-btn:active { background: var(--green-mid); }
-  .notify-btn.sent { background: #74C69D; cursor: default; }
-
-  .retry-btn {
-    width: 100%; max-width: 340px;
-    background: var(--white); color: var(--green-deep);
-    border: 1.5px solid var(--green-mid);
-    border-radius: 14px;
-    font-size: 15px; font-weight: 700; font-family: inherit;
-    padding: 14px; cursor: pointer;
-    transition: background .15s;
-  }
-  .retry-btn:active { background: var(--green-faint); }
+/* result */
+#result{justify-content:flex-start;}
+.score-ring{width:150px;height:150px;border-radius:50%;margin:4px auto 16px;display:flex;align-items:center;justify-content:center;position:relative;}
+.score-ring::after{content:'';position:absolute;inset:9px;border-radius:50%;background:#fff;}
+.score-in{position:relative;z-index:1;text-align:center;}
+.result-pct{font-family:'Noto Serif TC',serif;font-size:42px;font-weight:700;line-height:1.1;}
+.result-sub{font-size:12px;color:var(--text-soft);margin-top:2px;}
+.result-verdict{font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700;text-align:center;margin-bottom:6px;}
+.result-grid{display:flex;gap:10px;width:100%;max-width:400px;margin:18px 0;}
+.result-cell{flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 6px;text-align:center;}
+.result-cell-num{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;}
+.result-cell-lbl{font-size:11.5px;color:var(--text-soft);margin-top:2px;}
+.num-c{color:var(--green-mid);}.num-w{color:var(--red-mid);}.num-t{color:var(--text-dark);}
+.result-msg{width:100%;max-width:400px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px;font-size:14px;color:var(--text-mid);line-height:1.85;margin-bottom:16px;box-shadow:0 8px 24px rgba(36,87,63,.06);}
+.privacy{width:100%;max-width:400px;font-size:11.5px;color:var(--text-soft);text-align:center;line-height:1.6;}
+.cta-bar{position:sticky;bottom:0;width:100%;max-width:440px;padding:14px 20px 16px;margin-top:auto;background:linear-gradient(to top,var(--bg) 72%,rgba(247,251,248,0));display:flex;flex-direction:column;align-items:center;}
+.notify-btn{width:100%;max-width:400px;background:linear-gradient(135deg,#24573F,#3C8A66);color:#fff;border:none;border-radius:15px;font-size:16.5px;font-weight:700;font-family:inherit;padding:17px 12px;cursor:pointer;margin-bottom:6px;box-shadow:0 8px 22px rgba(36,87,63,.35);animation:breathe 2.2s ease-in-out infinite;}
+.notify-btn.sent{background:var(--green-light);box-shadow:none;animation:none;cursor:default;}
+@keyframes breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.025);}}
+.cta-sub{font-size:12px;color:var(--text-soft);text-align:center;}
+#notify-note{max-width:400px;font-size:14px;color:var(--green-deep);text-align:center;margin:6px 0 0;}
+.retry-btn{background:none;border:none;color:var(--text-soft);font-size:13px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:12px;}
+@media (prefers-reduced-motion:reduce){.notify-btn,.screen.active,.feedback.show{animation:none;}}
+.eva-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;}
 </style>
 </head>
 <body>
 
-<!-- ① 開場畫面 -->
 <div class="screen active" id="intro">
-  <div class="brand-mark">
-    <svg viewBox="0 0 36 36" fill="none">
-      <circle cx="18" cy="18" r="16" fill="#40916C" opacity=".15"/>
-      <path d="M18 8 C18 8 10 14 10 21 C10 25.4 13.6 29 18 29 C22.4 29 26 25.4 26 21 C26 14 18 8 18 8Z" fill="#2D6A4F"/>
-      <path d="M18 14 C18 14 14 18 14 21 C14 23.2 15.8 25 18 25 C20.2 25 22 23.2 22 21 C22 18 18 14 18 14Z" fill="#74C69D"/>
-    </svg>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure">TYL 產品知識測驗</div></div>
+  <div class="intro-card">
+    <div class="eva"><div class="eva-av"><img src="data:image/jpeg;base64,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" alt="養髮顧問 Eva"></div><div><div class="eva-name">養髮顧問 Eva</div><div class="eva-role">帶你把養髮液用對</div></div></div>
+    <div class="intro-title">你真的了解<br><em>TYL 養髮液</em>嗎？</div>
+    <div class="intro-sub">用對方法，養髮液才能發揮最好的效果。花幾分鐘，一起確認你掌握了多少。</div>
+    <div class="info-row">
+      <div class="info-chip"><div class="info-chip-num">6</div><div class="info-chip-lbl">題目</div></div>
+      <div class="info-chip"><div class="info-chip-num">2</div><div class="info-chip-lbl">主題</div></div>
+      <div class="info-chip"><div class="info-chip-num">~3</div><div class="info-chip-lbl">分鐘</div></div>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">開始測驗</button>
+    <div class="fine">每題答完都有解說，答錯也沒關係</div>
   </div>
-  <div class="intro-label">TYL × 產品知識測驗</div>
-  <div class="intro-title">你真的了解<br>TYL 養髮液嗎？</div>
-  <div class="intro-sub">6 道題目（含 1 題附加題），測驗你對 DHT 機制與養髮液正確使用方式的掌握程度。</div>
-  <div class="info-row">
-    <div class="info-chip">
-      <div class="info-chip-num">6</div>
-      <div class="info-chip-lbl">題目</div>
-    </div>
-    <div class="info-chip">
-      <div class="info-chip-num">2</div>
-      <div class="info-chip-lbl">主題</div>
-    </div>
-    <div class="info-chip">
-      <div class="info-chip-num">~3</div>
-      <div class="info-chip-lbl">分鐘</div>
-    </div>
-  </div>
-  <button class="start-btn" onclick="startQuiz()">開始測驗</button>
 </div>
 
-<!-- ② 題目畫面 -->
 <div class="screen" id="quiz">
-  <div class="quiz-topbar">
-    <div class="topbar-row">
-      <span class="topbar-label">TYL 知識測驗</span>
-      <span class="topbar-count" id="q-count">1 / 6</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="prog" style="width:0%"></div>
-    </div>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure">TYL 產品知識測驗</div></div>
+  <div class="wrap">
+    <div class="steps" id="steps"></div>
+    <div class="topbar-row"><span class="topbar-label">TYL 知識測驗</span><span class="topbar-count" id="q-count">1 / 6</span></div>
+    <div id="q-wrap"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">下一題</button>
   </div>
-  <div class="q-wrap" id="q-wrap"></div>
-  <button class="next-btn" id="next-btn" onclick="nextQ()">下一題 →</button>
 </div>
 
-<!-- ③ 結果畫面 -->
 <div class="screen" id="result">
-  <div class="result-icon" id="res-icon"></div>
-  <div class="result-pct" id="res-pct"></div>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure">TYL 產品知識測驗</div></div>
+  <div class="score-ring" id="ring"><div class="score-in"><div class="result-pct" id="res-pct"></div><div class="result-sub">答對率</div></div></div>
   <div class="result-verdict" id="res-verdict"></div>
   <div class="result-grid">
-    <div class="result-cell">
-      <div class="result-cell-num num-c" id="rc-correct">0</div>
-      <div class="result-cell-lbl">答對</div>
-    </div>
-    <div class="result-cell">
-      <div class="result-cell-num num-w" id="rc-wrong">0</div>
-      <div class="result-cell-lbl">答錯</div>
-    </div>
-    <div class="result-cell">
-      <div class="result-cell-num num-t">6</div>
-      <div class="result-cell-lbl">總題數</div>
-    </div>
+    <div class="result-cell"><div class="result-cell-num num-c" id="rc-correct">0</div><div class="result-cell-lbl">答對</div></div>
+    <div class="result-cell"><div class="result-cell-num num-w" id="rc-wrong">0</div><div class="result-cell-lbl">答錯</div></div>
+    <div class="result-cell"><div class="result-cell-num num-t">6</div><div class="result-cell-lbl">總題數</div></div>
   </div>
   <div class="result-msg" id="res-msg"></div>
-  <button class="notify-btn" id="notify-btn" onclick="notifyOwner()">📩 通知我完成測驗了！</button>
-  <button class="retry-btn" onclick="retryQuiz()">重新挑戰</button>
+  <div class="privacy">只會傳出你的答對題數，不會傳其他個人資料。</div>
+  <div class="cta-bar">
+    <button class="notify-btn" id="notify-btn" onclick="notifyOwner()">把成績傳給 Eva</button>
+    <p class="cta-sub" id="cta-sub">只要輕輕一按，不用打字</p>
+    <p id="notify-note"></p>
+    <button class="retry-btn" onclick="retryQuiz()">重新挑戰</button>
+  </div>
 </div>
 
 <script>
@@ -440,11 +250,11 @@ function renderQ() {
   answered = false;
   const q = QUESTIONS[current];
   document.getElementById('q-count').textContent = (current+1) + ' / 6';
-  document.getElementById('prog').style.width = (current / 6 * 100) + '%';
+  document.getElementById('steps').innerHTML = [0,1,2,3,4,5].map(i => '<div class="sdot ' + (i < current ? 'done' : i === current ? 'cur' : '') + '"></div>').join('');
 
   const nextBtn = document.getElementById('next-btn');
   nextBtn.className = 'next-btn';
-  nextBtn.textContent = current < 5 ? '下一題 →' : '查看結果';
+  nextBtn.textContent = current < 5 ? '下一題' : '查看我的結果';
 
   const wrap = document.getElementById('q-wrap');
   const tagClass = q.section === 'dht' ? 'tag-dht' : 'tag-use';
@@ -461,7 +271,6 @@ function renderQ() {
 
   wrap.innerHTML = `
     <div class="q-section-tag ${tagClass}">${q.sectionLabel}</div>
-    <div class="q-number">問題 ${current+1}</div>
     <div class="q-text">${q.text}</div>
     <div class="opts" id="opts">${optsHTML}</div>
     <div class="feedback" id="feedback"></div>
@@ -483,7 +292,7 @@ function selectOpt(idx) {
 
   const fb = document.getElementById('feedback');
   fb.className = 'feedback show ' + (correct ? 'correct' : 'wrong');
-  fb.textContent = correct ? q.feedbackCorrect : q.feedbackWrong;
+  fb.innerHTML = '<div class="fb-title">' + (correct ? '答對了' : '再看一下正確做法') + '</div>' + (correct ? q.feedbackCorrect : q.feedbackWrong);
 
   document.getElementById('next-btn').classList.add('show');
 }
@@ -492,8 +301,7 @@ function nextQ() {
   if (current < 5) {
     current++;
     renderQ();
-    document.querySelector('#quiz').scrollTo(0,0);
-    window.scrollTo(0,0);
+        window.scrollTo(0,0);
   } else {
     showResult();
   }
@@ -518,7 +326,7 @@ function showResult() {
     msg = '這次測驗顯示對產品知識還需要深化。請重新閱讀 TYL 養髮終極指南，特別是 DHT 機制與正確使用步驟的部分。';
   }
 
-  document.getElementById('res-icon').textContent = icon;
+  document.getElementById('ring').style.background = 'conic-gradient(var(--green-mid) ' + pct + '%, var(--green-pale) 0)';
   document.getElementById('res-pct').textContent = pct + '%';
   document.getElementById('res-verdict').textContent = verdict;
   document.getElementById('rc-correct').textContent = score;
@@ -527,31 +335,34 @@ function showResult() {
 
   const nb = document.getElementById('notify-btn');
   nb.classList.remove('sent');
-  nb.textContent = '📩 通知我完成測驗了！';
+  nb.textContent = '把成績傳給 Eva';
+  document.getElementById('notify-note').textContent = '';
+  document.getElementById('cta-sub').style.display = '';
 
   showScreen('result');
 }
 
-function notifyOwner() {
+async function notifyOwner() {
   const nb = document.getElementById('notify-btn');
-  if (nb.classList.contains('sent')) return;
+  if (nb.classList.contains('sent') || nb.dataset.busy) return;
 
   const pct = Math.round(score / 6 * 100);
-  const msg = encodeURIComponent(`我完成了 TYL 養髮液知識測驗！答對 ${score}/6題（${pct}%）`);
-  const url = `https://line.me/R/oaMessage/@tyltyltyl/?${msg}`;
-
-  try {
-    if (typeof liff !== 'undefined' && liff.openWindow) {
-      liff.openWindow({ url: url, external: false });
-    } else {
-      window.open(url, '_blank');
-    }
-  } catch(e) {
-    window.open(url, '_blank');
+  const msg = `我完成了 TYL 養髮液知識測驗！答對 ${score}/6題（${pct}%）`;
+  const note = document.getElementById('notify-note');
+  nb.dataset.busy = '1';
+  nb.textContent = '傳送中…';
+  const r = await sendToOA(msg);
+  delete nb.dataset.busy;
+  if (r === 'sent') {
+    nb.classList.add('sent');
+    nb.textContent = '已通知顧問 ✅';
+    note.textContent = '回到聊天室就可以了';
+    document.getElementById('cta-sub').style.display = 'none';
+  } else {
+    nb.textContent = '再開一次聊天室';
+    document.getElementById('cta-sub').style.display = 'none';
+    note.textContent = '打開 LINE 後記得按傳送，顧問才收得到喔';
   }
-
-  nb.classList.add('sent');
-  nb.textContent = '✅ 已開啟通知視窗！';
 }
 
 function retryQuiz() {
@@ -560,10 +371,43 @@ function retryQuiz() {
   renderQ();
 }
 
-// LIFF init — 若不在 LINE 環境中仍可正常運作
-try {
-  liff.init({ liffId: 'YOUR_LIFF_ID_HERE' }).catch(() => {});
-} catch(e) {}
+
+// ── 自動送出（T-090，2026-12-11）──────────────────────────
+// 在 LINE 裡從聊天室打開時，用 liff.sendMessages 直接送出；不行就退回舊做法（開 oaMessage，客人要按傳送）。
+var LIFF_ID = '2009975760-inVZaiRo';
+var LIFF_URL = 'https://liff.line.me/' + LIFF_ID;
+var OA_ID = '@tyltyltyl';
+var liffOk = false;
+function initLiff() {
+  return (async function () {
+    try {
+      await liff.init({ liffId: LIFF_ID });
+      liffOk = true;
+      // 在 LINE 裡用一般網址打開（不是從 liff.line.me 進來）：導到 LIFF 網址，才送得出去。每次只導一次。
+      if (!liff.isInClient() && /Line\//.test(navigator.userAgent) &&
+          location.search.indexOf('tylr=1') < 0 && !sessionStorage.getItem('tyl_liff_redirect')) {
+        sessionStorage.setItem('tyl_liff_redirect', '1');
+        location.replace(LIFF_URL + '?tylr=1');
+      }
+    } catch (e) { liffOk = false; }
+  })();
+}
+var liffReady = initLiff();
+// 回傳 'sent'（已直接送進聊天室）或 'fallback'（已開聊天室視窗，客人還要按傳送）
+async function sendToOA(msg) {
+  try { await liffReady; } catch (e) {}
+  if (liffOk) {
+    try {
+      if (liff.isInClient()) { await liff.sendMessages([{ type: 'text', text: msg }]); return 'sent'; }
+    } catch (e) {}
+  }
+  var url = 'https://line.me/R/oaMessage/' + OA_ID + '/?' + encodeURIComponent(msg);
+  try {
+    if (liffOk && liff.isInClient()) liff.openWindow({ url: url, external: false });
+    else window.open(url, '_blank');
+  } catch (e) { try { window.open(url, '_blank'); } catch (e2) {} }
+  return 'fallback';
+}
 </script>
 </body>
 </html>
