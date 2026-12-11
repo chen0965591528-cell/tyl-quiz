@@ -6,332 +6,140 @@
 <title>TYL 產品知識測驗</title>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap');
+:root{--green-deep:#24573F;--green-mid:#3C8A66;--green-light:#74C69D;--green-pale:#DDF2E4;--green-faint:#F3FAF5;--gold:#B8935A;--gold-pale:#F6EEDF;--red-light:#FDEDED;--red-mid:#D95C5C;--text-dark:#1B2E22;--text-mid:#4A6355;--text-soft:#7A9A88;--border:#D3E8DA;--white:#fff;--bg:#F7FBF8;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Noto Sans TC',sans-serif;background:radial-gradient(900px 420px at 50% -120px,#E3F4E9 0%,rgba(247,251,248,0) 70%),var(--bg);color:var(--text-dark);min-height:100vh;overflow-x:hidden;}
+.screen{display:none;flex-direction:column;align-items:center;min-height:100vh;padding:26px 20px 40px;}
+.screen.active{display:flex;animation:enter .45s ease both;}
+@keyframes enter{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.wrap{width:100%;max-width:400px;}
+.brandbar{width:100%;max-width:400px;display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--green-deep);}
+.logo svg{width:24px;height:24px;}
+.secure{font-size:11px;color:var(--text-soft);}
 
-  :root {
-    --green-deep: #2D6A4F;
-    --green-mid: #40916C;
-    --green-light: #74C69D;
-    --green-pale: #D8F3DC;
-    --green-faint: #F0FAF3;
-    --red-light: #FFE8E8;
-    --red-mid: #E05252;
-    --text-dark: #1B2E22;
-    --text-mid: #4A6355;
-    --text-soft: #7A9A88;
-    --border: #C8E6D4;
-    --white: #FFFFFF;
-    --bg: #F5FBF7;
-  }
+.eva{display:flex;align-items:center;gap:12px;}
+.eva-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2D6A4F,#74C69D);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Noto Serif TC',serif;font-weight:700;font-size:20px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--green-light);flex:none;}
+.eva-name{font-weight:700;font-size:14px;}
+.eva-role{font-size:11.5px;color:var(--text-soft);margin-top:1px;}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* intro */
+.intro-card{width:100%;max-width:400px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px 22px 24px;box-shadow:0 14px 40px rgba(36,87,63,.10);}
+.intro-title{font-family:'Noto Serif TC',serif;font-size:26px;font-weight:700;line-height:1.45;margin:20px 0 10px;}
+.intro-title em{font-style:normal;color:var(--green-mid);}
+.intro-sub{font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:20px;}
+.info-row{display:flex;gap:10px;margin-bottom:22px;}
+.info-chip{flex:1;background:var(--green-faint);border:1px solid var(--border);border-radius:14px;padding:12px 6px;text-align:center;}
+.info-chip-num{font-family:'Noto Serif TC',serif;font-size:21px;font-weight:700;color:var(--green-deep);}
+.info-chip-lbl{font-size:11.5px;color:var(--text-soft);margin-top:2px;}
+.start-btn{width:100%;background:linear-gradient(135deg,#24573F,#3C8A66);color:#fff;border:none;border-radius:16px;font-size:16px;font-weight:700;font-family:inherit;padding:16px;cursor:pointer;box-shadow:0 8px 20px rgba(36,87,63,.28);}
+.fine{font-size:11.5px;color:var(--text-soft);text-align:center;margin-top:12px;}
 
-  body {
-    font-family: 'Noto Sans TC', sans-serif;
-    background: var(--bg);
-    color: var(--text-dark);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+/* quiz */
+#quiz{justify-content:flex-start;}
+.steps{display:flex;gap:6px;margin-bottom:10px;}
+.sdot{flex:1;height:5px;border-radius:3px;background:var(--green-pale);transition:background .3s;}
+.sdot.done{background:linear-gradient(90deg,var(--green-mid),var(--green-light));}
+.sdot.cur{background:var(--green-light);}
+.topbar-row{display:flex;justify-content:space-between;margin-bottom:26px;}
+.topbar-label{font-size:12px;color:var(--text-soft);letter-spacing:.04em;}
+.topbar-count{font-size:12px;font-weight:700;color:var(--green-mid);}
+.q-section-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:14px;}
+.tag-dht{background:var(--gold-pale);color:#8A6A38;}
+.tag-use{background:var(--green-pale);color:var(--green-deep);}
+.q-text{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;line-height:1.6;margin-bottom:24px;}
+.opts{display:flex;flex-direction:column;gap:14px;}
+.opt{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:16px 16px;display:flex;align-items:flex-start;gap:14px;cursor:pointer;transition:all .18s;-webkit-user-select:none;user-select:none;box-shadow:0 3px 10px rgba(36,87,63,.04);}
+.opt:active{transform:scale(.985);}
+.opt.locked{pointer-events:none;}
+.opt.sel-correct{background:linear-gradient(180deg,#fff,#EAF7EF);border-color:var(--green-mid);box-shadow:0 8px 20px rgba(60,138,102,.18);}
+.opt.sel-wrong{background:var(--red-light);border-color:var(--red-mid);}
+.opt.reveal{background:#EAF7EF;border-color:var(--green-mid);}
+.opt.locked:not(.sel-correct):not(.sel-wrong):not(.reveal){opacity:.55;}
+.opt-key{width:28px;height:28px;border-radius:50%;flex:none;background:var(--green-faint);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text-soft);margin-top:1px;}
+.opt.sel-correct .opt-key,.opt.reveal .opt-key{background:var(--green-mid);border-color:var(--green-mid);color:#fff;}
+.opt.sel-wrong .opt-key{background:var(--red-mid);border-color:var(--red-mid);color:#fff;}
+.opt-main{font-size:14.5px;font-weight:500;line-height:1.6;}
+.opt-sub{font-size:12px;color:var(--text-soft);margin-top:4px;line-height:1.55;}
+.feedback{display:none;margin:18px 0 0;padding:16px 18px;border-radius:16px;font-size:13.5px;line-height:1.85;}
+.feedback.show{display:block;animation:enter .35s ease both;}
+.feedback .fb-title{font-weight:700;font-size:14px;margin-bottom:4px;}
+.feedback.correct{background:#EAF7EF;color:var(--green-deep);}
+.feedback.wrong{background:#FFF6EC;color:#7A5A2B;}
+.next-btn{display:none;width:100%;margin:22px 0 0;background:linear-gradient(135deg,#24573F,#3C8A66);color:#fff;border:none;border-radius:15px;font-size:16px;font-weight:700;font-family:inherit;padding:16px;cursor:pointer;box-shadow:0 8px 20px rgba(36,87,63,.25);}
+.next-btn.show{display:block;}
 
-  /* ── SCREENS ── */
-  .screen { display: none; flex-direction: column; min-height: 100vh; }
-  .screen.active { display: flex; }
-
-  /* ── INTRO SCREEN ── */
-  #intro {
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1.5rem 3rem;
-    text-align: center;
-    background: var(--white);
-  }
-
-  .brand-mark {
-    width: 72px; height: 72px;
-    background: var(--green-pale);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 1.5rem;
-  }
-  .brand-mark svg { width: 36px; height: 36px; }
-
-  .intro-label {
-    font-size: 11px; font-weight: 700; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--green-mid);
-    margin-bottom: .6rem;
-  }
-  .intro-title {
-    font-size: 24px; font-weight: 700; color: var(--text-dark);
-    line-height: 1.3; margin-bottom: .75rem;
-  }
-  .intro-sub {
-    font-size: 14px; color: var(--text-mid); line-height: 1.7;
-    margin-bottom: 2rem; max-width: 300px; margin-left: auto; margin-right: auto;
-  }
-
-  .info-row {
-    display: flex; gap: 10px; margin-bottom: 2.5rem; width: 100%; max-width: 340px;
-  }
-  .info-chip {
-    flex: 1; background: var(--green-faint);
-    border: 1px solid var(--border);
-    border-radius: 10px; padding: .75rem .5rem; text-align: center;
-  }
-  .info-chip-num { font-size: 20px; font-weight: 700; color: var(--green-deep); }
-  .info-chip-lbl { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
-
-  .start-btn {
-    width: 100%; max-width: 340px;
-    background: var(--green-deep); color: var(--white);
-    border: none; border-radius: 14px;
-    font-size: 16px; font-weight: 700; font-family: inherit;
-    padding: 16px; cursor: pointer;
-    transition: background .15s, transform .1s;
-  }
-  .start-btn:active { background: var(--green-mid); transform: scale(.98); }
-
-  /* ── QUIZ SCREEN ── */
-  #quiz { background: var(--bg); padding-bottom: 2rem; }
-
-  .quiz-topbar {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 1.25rem .75rem;
-    position: sticky; top: 0; z-index: 10;
-  }
-  .topbar-row {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: .6rem;
-  }
-  .topbar-label { font-size: 12px; font-weight: 700; color: var(--green-mid); letter-spacing: .06em; }
-  .topbar-count { font-size: 12px; color: var(--text-soft); }
-
-  .progress-track {
-    height: 4px; background: var(--green-pale); border-radius: 2px; overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%; background: var(--green-mid); border-radius: 2px;
-    transition: width .4s ease;
-  }
-
-  .q-wrap { padding: 1.5rem 1.25rem 1rem; }
-
-  .q-section-tag {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 11px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase;
-    padding: 3px 10px; border-radius: 20px;
-    margin-bottom: 1rem;
-  }
-  .tag-dht { background: #EEF0FE; color: #3C3489; }
-  .tag-use { background: var(--green-pale); color: var(--green-deep); }
-
-  .q-number { font-size: 11px; color: var(--text-soft); margin-bottom: .4rem; }
-  .q-text {
-    font-size: 17px; font-weight: 700; color: var(--text-dark);
-    line-height: 1.5; margin-bottom: 1.25rem;
-  }
-
-  .opts { display: flex; flex-direction: column; gap: 8px; }
-
-  .opt {
-    background: var(--white);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    display: flex; align-items: flex-start; gap: 10px;
-    cursor: pointer;
-    transition: border-color .15s, background .15s, transform .1s;
-    -webkit-user-select: none; user-select: none;
-  }
-  .opt:active { transform: scale(.985); }
-  .opt.locked { pointer-events: none; }
-  .opt.sel-correct { background: #EBF7F0; border-color: var(--green-mid); }
-  .opt.sel-wrong   { background: var(--red-light); border-color: var(--red-mid); }
-  .opt.reveal      { background: #EBF7F0; border-color: var(--green-mid); }
-
-  .opt-key {
-    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
-    background: var(--green-faint); border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700; color: var(--text-soft);
-    margin-top: 1px;
-  }
-  .opt.sel-correct .opt-key { background: var(--green-mid); border-color: var(--green-mid); color: #fff; }
-  .opt.sel-wrong   .opt-key { background: var(--red-mid); border-color: var(--red-mid); color: #fff; }
-  .opt.reveal      .opt-key { background: var(--green-mid); border-color: var(--green-mid); color: #fff; }
-
-  .opt-body {}
-  .opt-main { font-size: 14px; font-weight: 500; color: var(--text-dark); line-height: 1.5; }
-  .opt-sub  { font-size: 12px; color: var(--text-soft); margin-top: 2px; line-height: 1.4; }
-
-  .feedback {
-    display: none;
-    margin: 10px 0 0;
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-size: 13px; line-height: 1.65;
-    border-left: 3px solid;
-  }
-  .feedback.show { display: block; }
-  .feedback.correct { border-color: var(--green-mid); background: #EBF7F0; color: var(--green-deep); }
-  .feedback.wrong   { border-color: var(--red-mid); background: var(--red-light); color: #7A2020; }
-
-  .next-btn {
-    display: none;
-    width: calc(100% - 2.5rem);
-    margin: 1rem 1.25rem 0;
-    background: var(--green-deep); color: var(--white);
-    border: none; border-radius: 12px;
-    font-size: 15px; font-weight: 700; font-family: inherit;
-    padding: 14px; cursor: pointer;
-    transition: background .15s, transform .1s;
-  }
-  .next-btn.show { display: block; }
-  .next-btn:active { transform: scale(.98); }
-
-  /* ── RESULT SCREEN ── */
-  #result {
-    align-items: center;
-    justify-content: flex-start;
-    padding: 2.5rem 1.5rem 3rem;
-    background: var(--white);
-  }
-
-  .result-icon {
-    width: 80px; height: 80px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 1.5rem; font-size: 36px;
-  }
-  .icon-great { background: var(--green-pale); }
-  .icon-ok    { background: #FFF8E1; }
-  .icon-low   { background: var(--red-light); }
-
-  .result-pct {
-    font-size: 52px; font-weight: 700; color: var(--text-dark);
-    text-align: center; line-height: 1;
-  }
-  .result-verdict {
-    font-size: 15px; font-weight: 700; color: var(--green-mid);
-    text-align: center; margin: .5rem 0 1.5rem;
-  }
-
-  .result-grid {
-    display: grid; grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px; width: 100%; max-width: 340px; margin-bottom: 1.5rem;
-  }
-  .result-cell {
-    background: var(--green-faint); border: 1px solid var(--border);
-    border-radius: 10px; padding: .75rem .5rem; text-align: center;
-  }
-  .result-cell-num { font-size: 22px; font-weight: 700; }
-  .result-cell-lbl { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
-  .num-c { color: var(--green-mid); }
-  .num-w { color: var(--red-mid); }
-  .num-t { color: var(--text-dark); }
-
-  .result-msg {
-    width: 100%; max-width: 340px;
-    background: var(--green-faint); border: 1px solid var(--border);
-    border-radius: 12px; padding: 1rem 1.1rem;
-    font-size: 13px; color: var(--text-mid); line-height: 1.7;
-    margin-bottom: 1.5rem;
-  }
-
-  .notify-btn {
-    width: 100%; max-width: 340px;
-    background: var(--green-deep); color: var(--white);
-    border: none; border-radius: 14px;
-    font-size: 15px; font-weight: 700; font-family: inherit;
-    padding: 15px; cursor: pointer; margin-bottom: 10px;
-    transition: background .15s; display: flex;
-    align-items: center; justify-content: center; gap: 8px;
-  }
-  .notify-btn:active { background: var(--green-mid); }
-  .notify-btn.sent { background: #74C69D; cursor: default; }
-
-  .retry-btn {
-    width: 100%; max-width: 340px;
-    background: var(--white); color: var(--green-deep);
-    border: 1.5px solid var(--green-mid);
-    border-radius: 14px;
-    font-size: 15px; font-weight: 700; font-family: inherit;
-    padding: 14px; cursor: pointer;
-    transition: background .15s;
-  }
-  .retry-btn:active { background: var(--green-faint); }
+/* result */
+#result{justify-content:flex-start;}
+.score-ring{width:150px;height:150px;border-radius:50%;margin:4px auto 16px;display:flex;align-items:center;justify-content:center;position:relative;}
+.score-ring::after{content:'';position:absolute;inset:9px;border-radius:50%;background:#fff;}
+.score-in{position:relative;z-index:1;text-align:center;}
+.result-pct{font-family:'Noto Serif TC',serif;font-size:42px;font-weight:700;line-height:1.1;}
+.result-sub{font-size:12px;color:var(--text-soft);margin-top:2px;}
+.result-verdict{font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700;text-align:center;margin-bottom:6px;}
+.result-grid{display:flex;gap:10px;width:100%;max-width:400px;margin:18px 0;}
+.result-cell{flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 6px;text-align:center;}
+.result-cell-num{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;}
+.result-cell-lbl{font-size:11.5px;color:var(--text-soft);margin-top:2px;}
+.num-c{color:var(--green-mid);}.num-w{color:var(--red-mid);}.num-t{color:var(--text-dark);}
+.result-msg{width:100%;max-width:400px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px;font-size:14px;color:var(--text-mid);line-height:1.85;margin-bottom:16px;box-shadow:0 8px 24px rgba(36,87,63,.06);}
+.privacy{width:100%;max-width:400px;font-size:11.5px;color:var(--text-soft);text-align:center;line-height:1.6;}
+.cta-bar{position:sticky;bottom:0;width:100%;max-width:440px;padding:14px 20px 16px;margin-top:auto;background:linear-gradient(to top,var(--bg) 72%,rgba(247,251,248,0));display:flex;flex-direction:column;align-items:center;}
+.notify-btn{width:100%;max-width:400px;background:linear-gradient(135deg,#24573F,#3C8A66);color:#fff;border:none;border-radius:15px;font-size:16.5px;font-weight:700;font-family:inherit;padding:17px 12px;cursor:pointer;margin-bottom:6px;box-shadow:0 8px 22px rgba(36,87,63,.35);animation:breathe 2.2s ease-in-out infinite;}
+.notify-btn.sent{background:var(--green-light);box-shadow:none;animation:none;cursor:default;}
+@keyframes breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.025);}}
+.cta-sub{font-size:12px;color:var(--text-soft);text-align:center;}
+#notify-note{max-width:400px;font-size:14px;color:var(--green-deep);text-align:center;margin:6px 0 0;}
+.retry-btn{background:none;border:none;color:var(--text-soft);font-size:13px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:12px;}
+@media (prefers-reduced-motion:reduce){.notify-btn,.screen.active,.feedback.show{animation:none;}}
 </style>
 </head>
 <body>
 
-<!-- ① 開場畫面 -->
 <div class="screen active" id="intro">
-  <div class="brand-mark">
-    <svg viewBox="0 0 36 36" fill="none">
-      <circle cx="18" cy="18" r="16" fill="#40916C" opacity=".15"/>
-      <path d="M18 8 C18 8 10 14 10 21 C10 25.4 13.6 29 18 29 C22.4 29 26 25.4 26 21 C26 14 18 8 18 8Z" fill="#2D6A4F"/>
-      <path d="M18 14 C18 14 14 18 14 21 C14 23.2 15.8 25 18 25 C20.2 25 22 23.2 22 21 C22 18 18 14 18 14Z" fill="#74C69D"/>
-    </svg>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure">TYL 產品知識測驗</div></div>
+  <div class="intro-card">
+    <div class="eva"><div class="eva-av">E</div><div><div class="eva-name">養髮顧問 Eva</div><div class="eva-role">帶你把養髮液用對</div></div></div>
+    <div class="intro-title">你真的了解<br><em>TYL 養髮液</em>嗎？</div>
+    <div class="intro-sub">用對方法，養髮液才能發揮最好的效果。花幾分鐘，一起確認你掌握了多少。</div>
+    <div class="info-row">
+      <div class="info-chip"><div class="info-chip-num">6</div><div class="info-chip-lbl">題目</div></div>
+      <div class="info-chip"><div class="info-chip-num">2</div><div class="info-chip-lbl">主題</div></div>
+      <div class="info-chip"><div class="info-chip-num">~3</div><div class="info-chip-lbl">分鐘</div></div>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">開始測驗</button>
+    <div class="fine">每題答完都有解說，答錯也沒關係</div>
   </div>
-  <div class="intro-label">TYL × 產品知識測驗</div>
-  <div class="intro-title">你真的了解<br>TYL 養髮液嗎？</div>
-  <div class="intro-sub">6 道題目（含 1 題附加題），測驗你對 DHT 機制與養髮液正確使用方式的掌握程度。</div>
-  <div class="info-row">
-    <div class="info-chip">
-      <div class="info-chip-num">6</div>
-      <div class="info-chip-lbl">題目</div>
-    </div>
-    <div class="info-chip">
-      <div class="info-chip-num">2</div>
-      <div class="info-chip-lbl">主題</div>
-    </div>
-    <div class="info-chip">
-      <div class="info-chip-num">~3</div>
-      <div class="info-chip-lbl">分鐘</div>
-    </div>
-  </div>
-  <button class="start-btn" onclick="startQuiz()">開始測驗</button>
 </div>
 
-<!-- ② 題目畫面 -->
 <div class="screen" id="quiz">
-  <div class="quiz-topbar">
-    <div class="topbar-row">
-      <span class="topbar-label">TYL 知識測驗</span>
-      <span class="topbar-count" id="q-count">1 / 6</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="prog" style="width:0%"></div>
-    </div>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure">TYL 產品知識測驗</div></div>
+  <div class="wrap">
+    <div class="steps" id="steps"></div>
+    <div class="topbar-row"><span class="topbar-label">TYL 知識測驗</span><span class="topbar-count" id="q-count">1 / 6</span></div>
+    <div id="q-wrap"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQ()">下一題</button>
   </div>
-  <div class="q-wrap" id="q-wrap"></div>
-  <button class="next-btn" id="next-btn" onclick="nextQ()">下一題 →</button>
 </div>
 
-<!-- ③ 結果畫面 -->
 <div class="screen" id="result">
-  <div class="result-icon" id="res-icon"></div>
-  <div class="result-pct" id="res-pct"></div>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure">TYL 產品知識測驗</div></div>
+  <div class="score-ring" id="ring"><div class="score-in"><div class="result-pct" id="res-pct"></div><div class="result-sub">答對率</div></div></div>
   <div class="result-verdict" id="res-verdict"></div>
   <div class="result-grid">
-    <div class="result-cell">
-      <div class="result-cell-num num-c" id="rc-correct">0</div>
-      <div class="result-cell-lbl">答對</div>
-    </div>
-    <div class="result-cell">
-      <div class="result-cell-num num-w" id="rc-wrong">0</div>
-      <div class="result-cell-lbl">答錯</div>
-    </div>
-    <div class="result-cell">
-      <div class="result-cell-num num-t">6</div>
-      <div class="result-cell-lbl">總題數</div>
-    </div>
+    <div class="result-cell"><div class="result-cell-num num-c" id="rc-correct">0</div><div class="result-cell-lbl">答對</div></div>
+    <div class="result-cell"><div class="result-cell-num num-w" id="rc-wrong">0</div><div class="result-cell-lbl">答錯</div></div>
+    <div class="result-cell"><div class="result-cell-num num-t">6</div><div class="result-cell-lbl">總題數</div></div>
   </div>
   <div class="result-msg" id="res-msg"></div>
-  <button class="notify-btn" id="notify-btn" onclick="notifyOwner()">📩 通知我完成測驗了！</button>
-  <p id="notify-note" style="font-size:14px;text-align:center;margin:6px 0 10px;"></p>
-  <button class="retry-btn" onclick="retryQuiz()">重新挑戰</button>
+  <div class="privacy">只會傳出你的答對題數，不會傳其他個人資料。</div>
+  <div class="cta-bar">
+    <button class="notify-btn" id="notify-btn" onclick="notifyOwner()">把成績傳給 Eva</button>
+    <p class="cta-sub" id="cta-sub">只要輕輕一按，不用打字</p>
+    <p id="notify-note"></p>
+    <button class="retry-btn" onclick="retryQuiz()">重新挑戰</button>
+  </div>
 </div>
 
 <script>
@@ -441,11 +249,11 @@ function renderQ() {
   answered = false;
   const q = QUESTIONS[current];
   document.getElementById('q-count').textContent = (current+1) + ' / 6';
-  document.getElementById('prog').style.width = (current / 6 * 100) + '%';
+  document.getElementById('steps').innerHTML = [0,1,2,3,4,5].map(i => '<div class="sdot ' + (i < current ? 'done' : i === current ? 'cur' : '') + '"></div>').join('');
 
   const nextBtn = document.getElementById('next-btn');
   nextBtn.className = 'next-btn';
-  nextBtn.textContent = current < 5 ? '下一題 →' : '查看結果';
+  nextBtn.textContent = current < 5 ? '下一題' : '查看我的結果';
 
   const wrap = document.getElementById('q-wrap');
   const tagClass = q.section === 'dht' ? 'tag-dht' : 'tag-use';
@@ -462,7 +270,6 @@ function renderQ() {
 
   wrap.innerHTML = `
     <div class="q-section-tag ${tagClass}">${q.sectionLabel}</div>
-    <div class="q-number">問題 ${current+1}</div>
     <div class="q-text">${q.text}</div>
     <div class="opts" id="opts">${optsHTML}</div>
     <div class="feedback" id="feedback"></div>
@@ -484,7 +291,7 @@ function selectOpt(idx) {
 
   const fb = document.getElementById('feedback');
   fb.className = 'feedback show ' + (correct ? 'correct' : 'wrong');
-  fb.textContent = correct ? q.feedbackCorrect : q.feedbackWrong;
+  fb.innerHTML = '<div class="fb-title">' + (correct ? '答對了' : '再看一下正確做法') + '</div>' + (correct ? q.feedbackCorrect : q.feedbackWrong);
 
   document.getElementById('next-btn').classList.add('show');
 }
@@ -493,8 +300,7 @@ function nextQ() {
   if (current < 5) {
     current++;
     renderQ();
-    document.querySelector('#quiz').scrollTo(0,0);
-    window.scrollTo(0,0);
+        window.scrollTo(0,0);
   } else {
     showResult();
   }
@@ -519,7 +325,7 @@ function showResult() {
     msg = '這次測驗顯示對產品知識還需要深化。請重新閱讀 TYL 養髮終極指南，特別是 DHT 機制與正確使用步驟的部分。';
   }
 
-  document.getElementById('res-icon').textContent = icon;
+  document.getElementById('ring').style.background = 'conic-gradient(var(--green-mid) ' + pct + '%, var(--green-pale) 0)';
   document.getElementById('res-pct').textContent = pct + '%';
   document.getElementById('res-verdict').textContent = verdict;
   document.getElementById('rc-correct').textContent = score;
@@ -528,8 +334,9 @@ function showResult() {
 
   const nb = document.getElementById('notify-btn');
   nb.classList.remove('sent');
-  nb.textContent = '📩 通知我完成測驗了！';
+  nb.textContent = '把成績傳給 Eva';
   document.getElementById('notify-note').textContent = '';
+  document.getElementById('cta-sub').style.display = '';
 
   showScreen('result');
 }
@@ -549,8 +356,10 @@ async function notifyOwner() {
     nb.classList.add('sent');
     nb.textContent = '已通知顧問 ✅';
     note.textContent = '回到聊天室就可以了';
+    document.getElementById('cta-sub').style.display = 'none';
   } else {
     nb.textContent = '再開一次聊天室';
+    document.getElementById('cta-sub').style.display = 'none';
     note.textContent = '打開 LINE 後記得按傳送，顧問才收得到喔';
   }
 }
