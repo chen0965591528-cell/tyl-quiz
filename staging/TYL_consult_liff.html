@@ -9,411 +9,262 @@
 <title>TYL 養髮顧問</title>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap');
+:root{--green-deep:#24573F;--green-mid:#3C8A66;--green-light:#74C69D;--green-pale:#DDF2E4;--green-faint:#F3FAF5;--gold:#B8935A;--gold-pale:#F6EEDF;--text-dark:#1B2E22;--text-mid:#4A6355;--text-soft:#7A9A88;--border:#D3E8DA;--white:#fff;--bg:#F7FBF8;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Noto Sans TC',sans-serif;background:radial-gradient(900px 420px at 50% -120px,#E3F4E9 0%,rgba(247,251,248,0) 70%),var(--bg);color:var(--text-dark);min-height:100vh;overflow-x:hidden;}
+.serif{font-family:'Noto Serif TC','Noto Sans TC',serif;}
+.screen{display:none;flex-direction:column;align-items:center;min-height:100vh;padding:26px 20px 36px;}
+.screen.active{display:flex;animation:enter .45s ease both;}
+@keyframes enter{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 
-:root {
-  --green-deep: #2D6A4F;
-  --green-mid: #40916C;
-  --green-light: #74C69D;
-  --green-pale: #D8F3DC;
-  --green-faint: #F0FAF3;
-  --text-dark: #1B2E22;
-  --text-mid: #4A6355;
-  --text-soft: #7A9A88;
-  --border: #C8E6D4;
-  --white: #FFFFFF;
-  --bg: #F5FBF7;
-}
+/* brand bar */
+.brandbar{width:100%;max-width:400px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.brandbar .logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--green-deep);}
+.brandbar .logo svg{width:24px;height:24px;}
+.secure{font-size:11px;color:var(--text-soft);display:flex;align-items:center;gap:4px;}
+.secure svg{width:12px;height:12px;}
 
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* consultant */
+.eva{display:flex;align-items:center;gap:12px;}
+.eva-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2D6A4F,#74C69D);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Noto Serif TC',serif;font-weight:700;font-size:20px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--green-light);position:relative;flex:none;}
+.eva-av::after{content:'';position:absolute;right:-1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#58C27D;border:2px solid #fff;}
+.eva-name{font-weight:700;font-size:14px;}
+.eva-role{font-size:11.5px;color:var(--text-soft);margin-top:1px;}
 
-body {
-  font-family: 'Noto Sans TC', sans-serif;
-  background: var(--bg);
-  color: var(--text-dark);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+/* intro */
+.intro-card{width:100%;max-width:400px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px 22px 24px;box-shadow:0 14px 40px rgba(36,87,63,.10);}
+.intro-title{font-family:'Noto Serif TC',serif;font-size:26px;font-weight:700;line-height:1.45;margin:20px 0 10px;}
+.intro-title em{font-style:normal;color:var(--green-mid);}
+.intro-sub{font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:18px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+.chip{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--green-deep);background:var(--green-faint);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font-weight:500;}
+.chip svg{width:13px;height:13px;}
+.start-btn{width:100%;background:linear-gradient(135deg,#24573F,#3C8A66);color:#fff;border:none;border-radius:16px;font-size:16px;font-weight:700;font-family:inherit;padding:16px;cursor:pointer;box-shadow:0 8px 20px rgba(36,87,63,.28);}
+.fine{font-size:11.5px;color:var(--text-soft);text-align:center;margin-top:12px;line-height:1.6;}
+.trust-row{width:100%;max-width:400px;display:flex;justify-content:space-around;margin-top:22px;text-align:center;}
+.trust-row div{font-size:11.5px;color:var(--text-mid);line-height:1.5;}
+.trust-row b{display:block;font-family:'Noto Serif TC',serif;font-size:15px;color:var(--green-deep);margin-bottom:2px;}
 
-.screen {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100vh;
-  padding: 28px 20px 40px;
-}
-.screen.active { display: flex; }
+/* step shell */
+.step-topbar{width:100%;max-width:400px;margin-bottom:22px;}
+.steps{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.sdot{flex:1;height:5px;border-radius:3px;background:var(--green-pale);}
+.sdot.on{background:linear-gradient(90deg,var(--green-mid),var(--green-light));}
+.step-progress-row{display:flex;justify-content:space-between;align-items:center;}
+.step-label{font-size:12px;color:var(--text-soft);letter-spacing:.04em;}
+.step-count{font-size:12px;font-weight:700;color:var(--green-mid);}
+.step-q{width:100%;max-width:400px;font-family:'Noto Serif TC',serif;font-size:23px;font-weight:700;line-height:1.5;margin-bottom:10px;}
+.step-sub{width:100%;max-width:400px;font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:20px;}
 
-/* ── INTRO ── */
-.brand-mark {
-  width: 56px; height: 56px; margin-bottom: 16px;
-}
-.intro-label {
-  font-size: 12px; font-weight: 500; letter-spacing: .08em;
-  color: var(--green-mid); margin-bottom: 10px;
-}
-.intro-title {
-  font-size: 28px; font-weight: 700; color: var(--text-dark);
-  text-align: center; line-height: 1.4; margin-bottom: 10px;
-}
-.intro-sub {
-  font-size: 14px; color: var(--text-mid); text-align: center;
-  line-height: 1.7; margin-bottom: 32px; max-width: 300px;
-}
-.start-btn {
-  width: 100%; max-width: 320px;
-  background: var(--green-deep); color: var(--white);
-  border: none; border-radius: 16px;
-  font-size: 16px; font-weight: 700; font-family: inherit;
-  padding: 16px; cursor: pointer;
-}
+/* eva bubble */
+.bubble-row{width:100%;max-width:400px;display:flex;gap:10px;align-items:flex-start;margin-bottom:18px;}
+.bubble-row .eva-av{width:36px;height:36px;font-size:16px;}
+.bubble{background:#fff;border:1px solid var(--border);border-radius:4px 16px 16px 16px;padding:11px 14px;font-size:13.5px;color:var(--text-mid);line-height:1.7;box-shadow:0 4px 14px rgba(36,87,63,.06);}
 
-/* ── STEP SHELL ── */
-.step-topbar {
-  width: 100%; max-width: 400px; margin-bottom: 24px;
-}
-.step-progress-row {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 8px;
-}
-.step-label { font-size: 12px; color: var(--text-soft); }
-.step-count { font-size: 12px; font-weight: 700; color: var(--green-mid); }
-.prog-track {
-  height: 4px; background: var(--green-pale); border-radius: 2px;
-}
-.prog-fill {
-  height: 100%; background: var(--green-mid); border-radius: 2px;
-  transition: width .35s ease;
-}
+/* options */
+.opts-grid{width:100%;max-width:400px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+.opt-card{position:relative;background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:16px 12px 14px;cursor:pointer;transition:all .18s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;box-shadow:0 3px 10px rgba(36,87,63,.04);}
+.opt-card:active{transform:scale(.97);}
+.opt-card.selected{border-color:var(--green-mid);background:linear-gradient(180deg,#fff,var(--green-faint));box-shadow:0 8px 20px rgba(60,138,102,.20);transform:translateY(-2px);}
+.opt-card .tick,.ms-card .tick{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--green-mid);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center;font-weight:700;}
+.opt-card.selected .tick,.ms-card.selected .tick{display:flex;animation:pop .25s ease;}
+@keyframes pop{from{transform:scale(.3);}to{transform:scale(1);}}
+.opt-label{font-size:15px;font-weight:700;color:var(--text-dark);}
+.opt-desc{font-size:11.5px;color:var(--text-soft);line-height:1.55;}
 
-.step-q {
-  width: 100%; max-width: 400px;
-  font-size: 20px; font-weight: 700; color: var(--text-dark);
-  line-height: 1.5; margin-bottom: 20px;
-}
-.step-sub {
-  width: 100%; max-width: 400px;
-  font-size: 13px; color: var(--text-mid); line-height: 1.7;
-  margin-bottom: 20px;
-}
+.reassure-box{width:100%;max-width:400px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:24px;box-shadow:0 8px 24px rgba(36,87,63,.07);}
+.reassure-tag{display:inline-block;background:var(--green-pale);color:var(--green-deep);font-size:11.5px;font-weight:700;padding:3px 11px;border-radius:20px;margin-bottom:12px;}
+.reassure-text{font-size:14px;color:var(--text-mid);line-height:1.85;}
 
-/* ── OPTIONS ── */
-.opts-grid {
-  width: 100%; max-width: 400px;
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 10px; margin-bottom: 24px;
-}
-.opt-card {
-  background: var(--white); border: 1.5px solid var(--border);
-  border-radius: 14px; padding: 14px 12px;
-  cursor: pointer; transition: all .15s;
-  display: flex; flex-direction: column; align-items: center;
-  text-align: center; gap: 6px;
-}
-.opt-card:active, .opt-card.selected {
-  border-color: var(--green-mid);
-  background: var(--green-faint);
-}
-.opt-card.selected { border-width: 2px; }
-.opt-icon { font-size: 28px; }
-.opt-label { font-size: 14px; font-weight: 700; color: var(--text-dark); }
-.opt-desc { font-size: 11px; color: var(--text-soft); line-height: 1.5; }
+.milestone-grid{width:100%;max-width:400px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px;}
+.ms-card{position:relative;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px 6px 12px;cursor:pointer;transition:all .18s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;box-shadow:0 3px 10px rgba(36,87,63,.04);}
+.ms-card:active{transform:scale(.97);}
+.ms-card.selected{border-color:var(--green-mid);background:linear-gradient(180deg,#fff,var(--green-faint));box-shadow:0 8px 20px rgba(60,138,102,.20);transform:translateY(-2px);}
+.ms-card .tick{top:5px;right:5px;width:17px;height:17px;font-size:10px;}
+.ms-num{font-size:10px;font-weight:700;color:var(--gold);background:var(--gold-pale);padding:2px 7px;border-radius:10px;}
+.ms-label{font-size:13px;font-weight:700;color:var(--text-dark);}
+.ms-desc{font-size:10.5px;color:var(--text-soft);line-height:1.45;}
 
-/* ── REASSURANCE ── */
-.reassure-box {
-  width: 100%; max-width: 400px;
-  background: var(--white); border: 1.5px solid var(--border);
-  border-radius: 16px; padding: 20px;
-  margin-bottom: 24px;
-}
-.reassure-tag {
-  display: inline-block;
-  background: var(--green-pale); color: var(--green-deep);
-  font-size: 11px; font-weight: 700; padding: 3px 10px;
-  border-radius: 20px; margin-bottom: 12px;
-}
-.reassure-text {
-  font-size: 14px; color: var(--text-mid); line-height: 1.8;
-}
+/* buttons */
+.next-btn{width:100%;max-width:400px;background:linear-gradient(135deg,#24573F,#3C8A66);color:#fff;border:none;border-radius:15px;font-size:16px;font-weight:700;font-family:inherit;padding:16px;cursor:pointer;margin-bottom:10px;display:none;box-shadow:0 8px 20px rgba(36,87,63,.25);}
+.next-btn.show{display:block;}
+.send-btn{width:100%;max-width:400px;background:var(--green-deep);color:#fff;border:none;border-radius:15px;font-size:16px;font-weight:700;font-family:inherit;padding:15px;cursor:pointer;margin-bottom:10px;}
+.send-btn.sent{background:var(--green-light);cursor:default;}
+.restart-btn{width:100%;max-width:400px;background:transparent;color:var(--text-soft);border:none;font-size:13px;font-family:inherit;padding:10px;cursor:pointer;text-decoration:underline;}
+.back-link{font-size:12.5px;color:var(--text-soft);background:none;border:none;font-family:inherit;cursor:pointer;margin-top:2px;padding:8px;}
 
-/* ── MILESTONE GRID ── */
-.milestone-grid {
-  width: 100%; max-width: 400px;
-  display: grid; grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px; margin-bottom: 24px;
-}
-.ms-card {
-  background: var(--white); border: 1.5px solid var(--border);
-  border-radius: 12px; padding: 12px 8px;
-  cursor: pointer; transition: all .15s;
-  display: flex; flex-direction: column; align-items: center;
-  text-align: center; gap: 4px;
-}
-.ms-card:active, .ms-card.selected {
-  border-color: var(--green-mid);
-  background: var(--green-faint);
-}
-.ms-card.selected { border-width: 2px; }
-.ms-num {
-  font-size: 10px; font-weight: 700; color: var(--green-mid);
-  background: var(--green-pale); padding: 2px 6px; border-radius: 10px;
-}
-.ms-icon { font-size: 22px; }
-.ms-label { font-size: 12px; font-weight: 700; color: var(--text-dark); }
-.ms-desc { font-size: 10px; color: var(--text-soft); line-height: 1.4; }
+/* result */
+.result-summary{width:100%;max-width:400px;background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:18px 20px;margin-bottom:16px;}
+.result-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);}
+.result-row:last-child{border-bottom:none;padding-bottom:0;}
+.result-key{font-size:12px;color:var(--text-soft);min-width:80px;padding-top:2px;}
+.result-val{font-size:14px;font-weight:700;}
+.res-hero{text-align:center;margin:0 0 16px;}
+.res-seal{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#24573F,#74C69D);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px rgba(116,198,157,.25);animation:floaty 2.6s ease-in-out infinite;}
+.res-seal svg{width:26px;height:26px;}
+.res-hero-sub{font-size:14px;color:var(--text-mid);line-height:1.6;}
+.res-card{border:2px solid var(--green-light);box-shadow:0 10px 28px rgba(36,87,63,.12);}
+.path-wrap{width:100%;max-width:400px;background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:18px 10px 14px;margin-bottom:16px;}
+.path-title{font-size:12px;color:var(--text-soft);text-align:center;margin-bottom:16px;letter-spacing:.08em;}
+.path{display:flex;justify-content:space-between;}
+.pn{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.pn::before{content:'';position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--border);z-index:0;}
+.pn:first-child::before{display:none;}
+.pn.pass::before,.pn.goal::before{background:var(--green-light);}
+.pdot{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--green-faint);border:2px solid var(--border);color:var(--text-soft);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.pn.pass .pdot{background:var(--green-pale);border-color:var(--green-light);color:var(--green-deep);}
+.pn.goal .pdot{background:var(--green-deep);border-color:var(--green-deep);color:#fff;transform:scale(1.25);box-shadow:0 0 0 5px rgba(116,198,157,.35);animation:pulse 1.8s ease-in-out infinite;}
+.plab{font-size:10.5px;line-height:1.35;color:var(--text-soft);margin-top:7px;padding:0 1px;}
+.pn.goal .plab,.pn.pass .plab{color:var(--text-dark);font-weight:700;}
+.pflag{margin-top:5px;font-size:10px;font-weight:700;color:#fff;background:var(--green-deep);border-radius:10px;padding:2px 7px;white-space:nowrap;}
+.gift-box{width:100%;max-width:400px;background:linear-gradient(135deg,#17392B,#2D6A4F);color:#fff;border-radius:20px;padding:18px 20px;margin-bottom:16px;box-shadow:0 12px 28px rgba(23,57,43,.25);}
+.gift-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:3px 12px;margin-bottom:10px;}
+.gift-box ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.gift-box li{font-size:14px;line-height:1.6;color:rgba(255,255,255,.92);}
+.gift-box li b{color:#9BE0BC;}
+.privacy{width:100%;max-width:400px;font-size:11.5px;color:var(--text-soft);text-align:center;line-height:1.6;margin-bottom:6px;}
+.cta-bar{position:sticky;bottom:0;width:100%;max-width:440px;padding:14px 20px 18px;margin-top:auto;background:linear-gradient(to top,var(--bg) 70%,rgba(247,251,248,0));display:flex;flex-direction:column;align-items:center;}
+.send-btn.cta{background:linear-gradient(135deg,#24573F,#3C8A66);font-size:17px;padding:17px 12px;box-shadow:0 8px 22px rgba(36,87,63,.35);animation:breathe 2.2s ease-in-out infinite;margin-bottom:6px;}
+.send-btn.cta.sent{animation:none;background:var(--green-light);box-shadow:none;}
+.cta-sub{font-size:12px;color:var(--text-soft);text-align:center;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(116,198,157,.35);}50%{box-shadow:0 0 0 9px rgba(116,198,157,.12);}}
+@keyframes breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.025);}}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+@media (prefers-reduced-motion:reduce){.res-seal,.pn.goal .pdot,.send-btn.cta,.screen.active{animation:none;}}
 
-/* ── RESULT ── */
-.result-summary {
-  width: 100%; max-width: 400px;
-  background: var(--white); border: 1.5px solid var(--border);
-  border-radius: 16px; padding: 20px; margin-bottom: 20px;
-}
-.result-row {
-  display: flex; gap: 10px; align-items: flex-start;
-  padding: 10px 0; border-bottom: 1px solid var(--border);
-}
-.result-row:last-child { border-bottom: none; padding-bottom: 0; }
-.result-key {
-  font-size: 12px; color: var(--text-soft); min-width: 80px; padding-top: 2px;
-}
-.result-val { font-size: 14px; font-weight: 700; color: var(--text-dark); }
-
-
-/* ── RESULT：最後一頁（T-090 追加，2026-12-11）── */
-.res-hero { text-align:center; margin: 4px 0 14px; }
-.res-spark { font-size: 34px; line-height: 1; margin-bottom: 6px; animation: floaty 2.4s ease-in-out infinite; }
-.res-hero-sub { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
-.res-card { border: 2px solid var(--green-light); box-shadow: 0 6px 20px rgba(45,106,79,.12); }
-.path-wrap { width:100%; max-width:400px; background:var(--white); border:1.5px solid var(--border); border-radius:16px; padding:18px 10px 14px; margin-bottom:16px; }
-.path-title { font-size:12px; color:var(--text-soft); text-align:center; margin-bottom:16px; letter-spacing:.06em; }
-.path { display:flex; justify-content:space-between; }
-.pn { flex:1; position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; }
-.pn::before { content:''; position:absolute; top:13px; left:-50%; width:100%; height:3px; background:var(--border); z-index:0; }
-.pn:first-child::before { display:none; }
-.pn.pass::before, .pn.goal::before { background:var(--green-light); }
-.pdot { position:relative; z-index:1; width:28px; height:28px; border-radius:50%; background:var(--green-faint); border:2px solid var(--border); color:var(--text-soft); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
-.pn.pass .pdot { background:var(--green-pale); border-color:var(--green-light); color:var(--green-deep); }
-.pn.goal .pdot { background:var(--green-deep); border-color:var(--green-deep); color:var(--white); transform:scale(1.25); box-shadow:0 0 0 5px rgba(116,198,157,.35); animation:pulse 1.8s ease-in-out infinite; }
-.plab { font-size:10.5px; line-height:1.35; color:var(--text-soft); margin-top:7px; padding:0 1px; }
-.pn.goal .plab, .pn.pass .plab { color:var(--text-dark); font-weight:700; }
-.pflag { margin-top:5px; font-size:10px; font-weight:700; color:var(--white); background:var(--green-deep); border-radius:10px; padding:2px 7px; white-space:nowrap; }
-.gift-box { width:100%; max-width:400px; background:linear-gradient(135deg,#1B4332,#2D6A4F); color:var(--white); border-radius:18px; padding:18px 20px; margin-bottom:16px; }
-.gift-tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); border-radius:20px; padding:3px 12px; margin-bottom:10px; }
-.gift-box ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
-.gift-box li { font-size:14px; line-height:1.6; color:rgba(255,255,255,.92); }
-.gift-box li b { color:var(--green-light); }
-.cta-bar { position:sticky; bottom:0; width:100%; max-width:440px; padding:14px 20px 18px; margin-top:auto; background:linear-gradient(to top, var(--bg) 70%, rgba(245,251,247,0)); display:flex; flex-direction:column; align-items:center; }
-.send-btn.cta { background:linear-gradient(135deg,#2D6A4F,#40916C); font-size:17px; padding:17px 12px; box-shadow:0 8px 22px rgba(45,106,79,.35); animation: breathe 2.2s ease-in-out infinite; margin-bottom:6px; }
-.send-btn.cta.sent { animation:none; background:var(--green-light); box-shadow:none; }
-.cta-sub { font-size:12px; color:var(--text-soft); text-align:center; }
-@keyframes pulse { 0%,100% { box-shadow:0 0 0 5px rgba(116,198,157,.35); } 50% { box-shadow:0 0 0 9px rgba(116,198,157,.12); } }
-@keyframes breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.025); } }
-@keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
-@media (prefers-reduced-motion: reduce) { .res-spark, .pn.goal .pdot, .send-btn.cta { animation:none; } }
-
-/* ── MILESTONE 2 ENDING ── */
-.ms2-box {
-  width: 100%; max-width: 400px;
-  background: linear-gradient(135deg, #1B4332, #2D6A4F);
-  border-radius: 20px; padding: 28px 24px;
-  margin-bottom: 24px; color: var(--white); text-align: center;
-}
-.ms2-badge {
-  display: inline-block;
-  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
-  font-size: 11px; font-weight: 700; padding: 4px 14px;
-  border-radius: 20px; margin-bottom: 16px; letter-spacing: .05em;
-}
-.ms2-title {
-  font-size: 22px; font-weight: 700; line-height: 1.5;
-  margin-bottom: 14px;
-}
-.ms2-title span { color: var(--green-light); }
-.ms2-body {
-  font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.85);
-}
-.ms2-divider {
-  width: 40px; height: 2px; background: var(--green-light);
-  margin: 16px auto;
-}
-
-/* ── BUTTONS ── */
-.next-btn {
-  width: 100%; max-width: 400px;
-  background: var(--green-deep); color: var(--white);
-  border: none; border-radius: 14px;
-  font-size: 16px; font-weight: 700; font-family: inherit;
-  padding: 15px; cursor: pointer; margin-bottom: 10px;
-  display: none;
-}
-.next-btn.show { display: block; }
-
-.send-btn {
-  width: 100%; max-width: 400px;
-  background: var(--green-deep); color: var(--white);
-  border: none; border-radius: 14px;
-  font-size: 16px; font-weight: 700; font-family: inherit;
-  padding: 15px; cursor: pointer; margin-bottom: 10px;
-}
-.send-btn.sent { background: var(--green-light); cursor: default; }
-
-.restart-btn {
-  width: 100%; max-width: 400px;
-  background: var(--white); color: var(--green-deep);
-  border: 1.5px solid var(--green-mid); border-radius: 14px;
-  font-size: 14px; font-weight: 700; font-family: inherit;
-  padding: 13px; cursor: pointer;
-}
+/* milestone 2 */
+.ms2-box{width:100%;max-width:400px;background:linear-gradient(135deg,#17392B,#2D6A4F);border-radius:22px;padding:28px 24px;margin-bottom:20px;color:#fff;text-align:center;box-shadow:0 14px 34px rgba(23,57,43,.28);}
+.ms2-badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:.05em;}
+.ms2-title{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;line-height:1.55;margin-bottom:14px;}
+.ms2-title span{color:#9BE0BC;}
+.ms2-body{font-size:14px;line-height:1.85;color:rgba(255,255,255,.88);}
+.ms2-divider{width:40px;height:2px;background:var(--green-light);margin:16px auto;}
 </style>
 </head>
 <body>
 
 <!-- 開場 -->
 <div class="screen active" id="s-intro">
-  <div class="brand-mark">
-    <svg viewBox="0 0 56 56" fill="none">
-      <circle cx="28" cy="28" r="26" fill="#40916C" opacity=".15"/>
-      <path d="M28 10C28 10 16 20 16 30C16 36.6 21.4 42 28 42C34.6 42 40 36.6 40 30C40 20 28 10 28 10Z" fill="#2D6A4F"/>
-      <path d="M28 20C28 20 22 26 22 30C22 33.3 24.7 36 28 36C31.3 36 34 33.3 34 30C34 26 28 20 28 20Z" fill="#74C69D"/>
-    </svg>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>你的回答只會傳給顧問</div></div>
+  <div class="intro-card">
+    <div class="eva"><div class="eva-av">E</div><div><div class="eva-name">養髮顧問 Eva</div><div class="eva-role">TYL 專屬一對一陪跑</div></div></div>
+    <div class="intro-title">先花 30 秒，<br>讓我<em>了解你的頭皮</em></div>
+    <div class="intro-sub">每個人的頭皮狀況都不一樣。回答兩個小問題，我會照你的狀況，陪你走一條適合你的養髮路徑。</div>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>約 30 秒</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>只要 2 個選擇</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>不用留電話、地址</span>
+    </div>
+    <button class="start-btn" onclick="goStep(1)">開始了解我的狀況</button>
+    <div class="fine">沒有標準答案，選最接近你的就好</div>
   </div>
-  <div class="intro-label">TYL × 個人養髮顧問</div>
-  <div class="intro-title">讓我們了解<br>你的頭皮狀況</div>
-  <div class="intro-sub">只需 3 步驟，找出最適合你的養髮方向，讓 TYL 幫你打造健康頭皮。</div>
-  <button class="start-btn" onclick="goStep(1)">開始 →</button>
+  <div class="trust-row"><div><b>1 對 1</b>真人顧問陪你</div><div><b>6 階段</b>循序漸進的養髮路徑</div><div><b>3 步</b>30 秒內完成</div></div>
 </div>
 
-<!-- Step 1：問題選擇 -->
+<!-- Step 1 -->
 <div class="screen" id="s-step1">
-  <div class="step-topbar">
-    <div class="step-progress-row">
-      <span class="step-label">Step 1 / 3</span>
-      <span class="step-count">選擇困擾</span>
-    </div>
-    <div class="prog-track"><div class="prog-fill" style="width:33%"></div></div>
-  </div>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>你的回答只會傳給顧問</div></div>
+  <div class="step-topbar"><div class="steps"><div class="sdot on"></div><div class="sdot"></div><div class="sdot"></div></div><div class="step-progress-row"><span class="step-label">第 1 步 / 共 3 步</span><span class="step-count">選擇困擾</span></div></div>
   <div class="step-q">你目前最大的<br>頭皮困擾是什麼？</div>
-  <div class="step-sub">選擇最符合你狀況的一項，我們會給你最精準的建議。</div>
+  <div class="step-sub">選最符合你狀況的一項就好，我會依這個給你建議。</div>
   <div class="opts-grid" id="problem-opts">
-    <div class="opt-card" onclick="selectProblem(0)">
+    <div class="opt-card" onclick="selectProblem(0)"><span class="tick">✓</span>
       <div class="opt-label">掉髮多</div>
       <div class="opt-desc">梳頭或洗頭時掉很多</div>
     </div>
-    <div class="opt-card" onclick="selectProblem(1)">
+    <div class="opt-card" onclick="selectProblem(1)"><span class="tick">✓</span>
       <div class="opt-label">細軟髮</div>
       <div class="opt-desc">頭髮越來越細、沒有彈性</div>
     </div>
-    <div class="opt-card" onclick="selectProblem(2)">
+    <div class="opt-card" onclick="selectProblem(2)"><span class="tick">✓</span>
       <div class="opt-label">頭皮出油</div>
       <div class="opt-desc">頭皮容易出油、悶熱</div>
     </div>
-    <div class="opt-card" onclick="selectProblem(3)">
+    <div class="opt-card" onclick="selectProblem(3)"><span class="tick">✓</span>
       <div class="opt-label">頭皮癢</div>
       <div class="opt-desc">頭皮常常發癢不舒服</div>
     </div>
-    <div class="opt-card" onclick="selectProblem(4)">
+    <div class="opt-card" onclick="selectProblem(4)"><span class="tick">✓</span>
       <div class="opt-label">髮量稀少</div>
       <div class="opt-desc">髮量明顯減少、頭皮外露</div>
     </div>
-    <div class="opt-card" onclick="selectProblem(5)">
+    <div class="opt-card" onclick="selectProblem(5)"><span class="tick">✓</span>
       <div class="opt-label">其他</div>
       <div class="opt-desc">有其他頭皮困擾</div>
     </div>
   </div>
-  <button class="next-btn" id="btn-step1" onclick="goStep(2)">下一步 →</button>
+  <button class="next-btn" id="btn-step1" onclick="goStep(2)">下一步</button>
 </div>
 
-<!-- Step 2：安心說明 -->
+<!-- Step 2 -->
 <div class="screen" id="s-step2">
-  <div class="step-topbar">
-    <div class="step-progress-row">
-      <span class="step-label">Step 2 / 3</span>
-      <span class="step-count">了解改善方向</span>
-    </div>
-    <div class="prog-track"><div class="prog-fill" style="width:66%"></div></div>
-  </div>
-  <div class="step-q" id="step2-q">針對你的困擾，<br>TYL 這樣幫助你</div>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>你的回答只會傳給顧問</div></div>
+  <div class="step-topbar"><div class="steps"><div class="sdot on"></div><div class="sdot on"></div><div class="sdot"></div></div><div class="step-progress-row"><span class="step-label">第 2 步 / 共 3 步</span><span class="step-count">了解改善方向</span></div></div>
+  <div class="bubble-row"><div class="eva-av">E</div><div class="bubble">我了解，這個困擾真的很讓人在意。先跟你說說 TYL 可以怎麼幫你 👇</div></div>
   <div class="reassure-box">
     <div class="reassure-tag" id="step2-tag">問題標籤</div>
     <div class="reassure-text" id="step2-text">說明文字</div>
   </div>
-  <button class="next-btn show" onclick="goStep(3)">繼續 →</button>
+  <button class="next-btn show" onclick="goStep(3)">繼續</button>
+  <button class="back-link" onclick="showScreen('s-step1')">← 回上一步</button>
 </div>
 
-<!-- Step 3：里程碑選擇 -->
+<!-- Step 3 -->
 <div class="screen" id="s-step3">
-  <div class="step-topbar">
-    <div class="step-progress-row">
-      <span class="step-label">Step 3 / 3</span>
-      <span class="step-count">設定期待</span>
-    </div>
-    <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
-  </div>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>你的回答只會傳給顧問</div></div>
+  <div class="step-topbar"><div class="steps"><div class="sdot on"></div><div class="sdot on"></div><div class="sdot on"></div></div><div class="step-progress-row"><span class="step-label">第 3 步 / 共 3 步</span><span class="step-count">設定期待</span></div></div>
   <div class="step-q">你最想先看到<br>哪個改變？</div>
-  <div class="step-sub">養髮是循序漸進的過程，選一個你最期待的里程碑。</div>
+  <div class="step-sub">養髮是循序漸進的過程，選一個你最期待的里程碑，我陪你一步一步走到那裡。</div>
   <div class="milestone-grid" id="ms-opts">
-    <div class="ms-card" onclick="selectMS(0)">
+    <div class="ms-card" onclick="selectMS(0)"><span class="tick">✓</span>
       <div class="ms-num">里程碑 1</div>
       <div class="ms-label">頭皮透氣</div>
       <div class="ms-desc">頭皮比以前更透氣舒適</div>
     </div>
-    <div class="ms-card" onclick="selectMS(1)">
+    <div class="ms-card" onclick="selectMS(1)"><span class="tick">✓</span>
       <div class="ms-num">里程碑 2</div>
       <div class="ms-label">掉髮減少</div>
       <div class="ms-desc">洗頭後掉髮真的變少</div>
     </div>
-    <div class="ms-card" onclick="selectMS(2)">
+    <div class="ms-card" onclick="selectMS(2)"><span class="tick">✓</span>
       <div class="ms-num">里程碑 3</div>
       <div class="ms-label">頭髮變強韌</div>
       <div class="ms-desc">頭髮有彈性不易斷</div>
     </div>
-    <div class="ms-card" onclick="selectMS(3)">
+    <div class="ms-card" onclick="selectMS(3)"><span class="tick">✓</span>
       <div class="ms-num">里程碑 4</div>
       <div class="ms-label">長出小細毛</div>
       <div class="ms-desc">看到新生細絨毛冒出</div>
     </div>
-    <div class="ms-card" onclick="selectMS(4)">
+    <div class="ms-card" onclick="selectMS(4)"><span class="tick">✓</span>
       <div class="ms-num">里程碑 5</div>
       <div class="ms-label">髮縫縮小</div>
       <div class="ms-desc">髮縫不再那麼明顯</div>
     </div>
-    <div class="ms-card" onclick="selectMS(5)">
+    <div class="ms-card" onclick="selectMS(5)"><span class="tick">✓</span>
       <div class="ms-num">里程碑 6</div>
       <div class="ms-label">養髮成功</div>
       <div class="ms-desc">重新擁有一頭秀髮</div>
     </div>
   </div>
-  <button class="next-btn" id="btn-step3" onclick="goStep(4)">查看我的結果 →</button>
+  <button class="next-btn" id="btn-step3" onclick="goStep(4)">查看我的結果</button>
+  <button class="back-link" onclick="showScreen('s-step2')">← 回上一步</button>
 </div>
 
-<!-- Step 4：結果 + 回傳 -->
+<!-- 結果 + 回傳 -->
 <div class="screen" id="s-result">
-  <div class="step-topbar">
-    <div class="step-progress-row">
-      <span class="step-label">你的養髮方向</span>
-      <span class="step-count">完成</span>
-    </div>
-    <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
-  </div>
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>你的回答只會傳給顧問</div></div>
   <div class="res-hero">
-    <div class="res-spark">✨</div>
-    <div class="step-q" style="margin-bottom:6px">你的專屬養髮路徑<br>準備好了</div>
+    <div class="res-seal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="step-q" style="margin-bottom:6px;text-align:center">你的專屬養髮路徑<br>準備好了</div>
     <div class="res-hero-sub">只差最後一步，Eva 就能照你的狀況陪你走</div>
   </div>
   <div class="result-summary res-card">
-    <div class="result-row">
-      <div class="result-key">我最大的困擾</div>
-      <div class="result-val" id="r-problem">—</div>
-    </div>
-    <div class="result-row">
-      <div class="result-key">最想先看到</div>
-      <div class="result-val" id="r-ms">—</div>
-    </div>
+    <div class="result-row"><div class="result-key">我最大的困擾</div><div class="result-val" id="r-problem">—</div></div>
+    <div class="result-row"><div class="result-key">最想先看到</div><div class="result-val" id="r-ms">—</div></div>
   </div>
-  <div class="path-wrap">
-    <div class="path-title">你的養髮路徑</div>
-    <div class="path" id="path"></div>
-  </div>
+  <div class="path-wrap"><div class="path-title">你的養髮路徑</div><div class="path" id="path"></div></div>
   <div class="gift-box">
     <div class="gift-tag">傳送之後，你會收到</div>
     <ul>
@@ -421,6 +272,7 @@ body {
       <li>💬 <b>養髮顧問 Eva</b> 一對一陪你走到你想要的改變</li>
     </ul>
   </div>
+  <div class="privacy">只會傳出你剛剛選的兩個答案，不會傳你的電話或地址。</div>
   <div class="cta-bar">
     <button class="send-btn cta" id="send-btn" onclick="sendResult()">傳給 Eva，領我的專屬電子書 ✨</button>
     <p class="cta-sub" id="cta-sub">只要輕輕一按，不用打字</p>
@@ -428,32 +280,24 @@ body {
   </div>
 </div>
 
-<!-- Step 5：里程碑 2 鼓勵 -->
+<!-- 里程碑 2 鼓勵 -->
 <div class="screen" id="s-end">
+  <div class="brandbar"><div class="logo"><svg viewBox="0 0 56 56" fill="none"><path d="M28 6C28 6 12 20 12 33C12 42 19 50 28 50C37 50 44 42 44 33C44 20 28 6 28 6Z" fill="#2D6A4F"/><path d="M28 20C28 20 20 28 20 33C20 37.4 23.6 41 28 41C32.4 41 36 37.4 36 33C36 28 28 20 28 20Z" fill="#74C69D"/></svg>TYL 天昜麟</div><div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>你的回答只會傳給顧問</div></div>
   <div class="ms2-box">
     <div class="ms2-badge">養髮關鍵里程碑</div>
-    <div class="ms2-title">
-      接下來，我們一起<br>往<span>里程碑 2</span> 邁進
-    </div>
+    <div class="ms2-title">接下來，我們一起<br>往<span>里程碑 2</span> 邁進</div>
     <div class="ms2-divider"></div>
     <div class="ms2-body">
-      「<strong style="color:#74C69D">掉髮減少</strong>」是養髮過程中<br>
-      最最最重要的一步。<br><br>
-      當你看到掉髮減少的那一刻，<br>
-      代表你的頭皮已經煥然一新。<br><br>
-      毛囊正在重新獲得養分，<br>
-      頭皮環境已經開始改變。<br>
-      這是你的頭髮重生的起點。
+      「<strong style="color:#9BE0BC">掉髮減少</strong>」是養髮過程中<br>最最最重要的一步。<br><br>
+      當你看到掉髮減少的那一刻，<br>代表你的頭皮已經煥然一新。<br><br>
+      毛囊正在重新獲得養分，<br>頭皮環境已經開始改變。<br>這是你的頭髮重生的起點。
     </div>
   </div>
   <div class="reassure-box" style="margin-bottom:20px;">
     <div class="reassure-tag">專屬電子書</div>
-    <div class="reassure-text">
-      我們會根據你的狀況，為你準備專屬的 TYL 養髮指南電子書，幫助你更快達到里程碑 2。<br><br>
-      顧問收到你的結果後會盡快傳給你！
-    </div>
+    <div class="reassure-text">我們會根據你的狀況，為你準備專屬的 TYL 養髮指南電子書，幫助你更快達到里程碑 2。<br><br>顧問收到你的結果後會盡快傳給你！</div>
   </div>
-  <button class="next-btn show" onclick="goStep(5)" style="margin-bottom:12px;">確認，繼續 →</button>
+  <button class="next-btn show" onclick="goStep(5)" style="margin-bottom:6px;">確認，繼續</button>
   <button class="restart-btn" onclick="restart()">重新填寫</button>
 </div>
 
