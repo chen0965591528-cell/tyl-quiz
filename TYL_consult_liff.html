@@ -400,7 +400,7 @@ async function sendResult() {
     btn.textContent = '再開一次聊天室';
     document.getElementById('cta-sub').style.display = 'none';
     note.textContent = '打開 LINE 後記得按傳送，顧問才收得到喔';
-    if (location.search.indexOf('debug=1') >= 0) { note.textContent += '  [debug] inClient=' + (liffOk && liff.isInClient()) + ' ' + lastErr; }
+    note.textContent += '（代碼：' + (liffOk && liff.isInClient() ? 'C1 ' : 'C0 ') + String(lastErr).slice(0, 120) + '）';
   }
 }
 
@@ -432,6 +432,8 @@ function initLiff() {
         location.replace(LIFF_URL + '?tylr=1');
       }
     } catch (e) { liffOk = false; lastErr = 'init: ' + (e && (e.code || '') + ' ' + (e.message || e)); }
+    // 偵錯模式成功過的那幾個呼叫，正式版也照做
+    try { liff.getContext(); liff.getOS(); liff.getVersion(); liff.getLineVersion(); liff.isApiAvailable('sendMessages'); } catch (e) {}
     if (location.search.indexOf('debug=1') >= 0) { dbg(); }
   })();
 }
