@@ -431,8 +431,22 @@ function initLiff() {
         sessionStorage.setItem('tyl_liff_redirect', '1');
         location.replace(LIFF_URL + '?tylr=1');
       }
-    } catch (e) { liffOk = false; }
+    } catch (e) { liffOk = false; lastErr = 'init: ' + (e && (e.code || '') + ' ' + (e.message || e)); }
+    if (location.search.indexOf('debug=1') >= 0) { dbg(); }
   })();
+}
+function dbg(extra) {
+  var p = document.getElementById('dbgp');
+  if (!p) { p = document.createElement('div'); p.id = 'dbgp';
+    p.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#111;color:#0f0;font:12px/1.4 monospace;padding:8px;word-break:break-all;max-height:45vh;overflow:auto;';
+    document.body.appendChild(p); }
+  var t = '';
+  try { t += 'ok=' + liffOk + ' inClient=' + (liffOk && liff.isInClient()); } catch (e) {}
+  try { t += ' ctx=' + JSON.stringify(liff.getContext && liff.getContext() && liff.getContext().type); } catch (e) {}
+  try { t += ' os=' + liff.getOS() + ' ver=' + liff.getVersion() + ' lineVer=' + liff.getLineVersion(); } catch (e) {}
+  try { t += ' sendAvail=' + liff.isApiAvailable('sendMessages'); } catch (e) {}
+  t += ' url=' + location.href + ' err=' + lastErr + (extra ? ' | ' + extra : '');
+  p.textContent = t;
 }
 var liffReady = initLiff();
 // 回傳 'sent'（已直接送進聊天室）或 'fallback'（已開聊天室視窗，客人還要按傳送）
@@ -455,6 +469,7 @@ async function sendToOA(msg) {
       }
     } catch (e) { lastErr = (lastErr || '') + ' | send2: ' + (e && (e.code || '') + ' ' + (e.message || e)); }
   }
+  if (location.search.indexOf('debug=1') >= 0) { dbg('fallback-not-opened'); return 'fallback'; }
   var url = 'https://line.me/R/oaMessage/' + OA_ID + '/?' + encodeURIComponent(msg);
   try {
     if (liffOk && liff.isInClient()) liff.openWindow({ url: url, external: false });
