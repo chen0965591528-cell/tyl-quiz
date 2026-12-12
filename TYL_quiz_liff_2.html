@@ -362,6 +362,7 @@ async function notifyOwner() {
     nb.textContent = '再開一次聊天室';
     document.getElementById('cta-sub').style.display = 'none';
     note.textContent = '打開 LINE 後記得按傳送，顧問才收得到喔';
+    if (location.search.indexOf('debug=1') >= 0) { note.textContent += '  [debug] inClient=' + (liffOk && liff.isInClient()) + ' ' + lastErr; }
   }
 }
 
@@ -378,6 +379,7 @@ var LIFF_ID = '2009975760-inVZaiRo';
 var LIFF_URL = 'https://liff.line.me/' + LIFF_ID;
 var OA_ID = '@tyltyltyl';
 var liffOk = false;
+var lastErr = '';
 function initLiff() {
   return (async function () {
     try {
@@ -398,8 +400,20 @@ async function sendToOA(msg) {
   try { await liffReady; } catch (e) {}
   if (liffOk) {
     try {
-      if (liff.isInClient()) { await liff.sendMessages([{ type: 'text', text: msg }]); return 'sent'; }
-    } catch (e) {}
+      if (liff.isInClient()) {
+        try { await liff.sendMessages([{ type: 'text', text: msg }]); return 'sent'; }
+        catch (e1) {
+          lastErr = 'send1: ' + (e1 && (e1.code || '') + ' ' + (e1.message || e1));
+          // 被拒絕時，先查權限、需要的話請客人同意，再試一次
+          try {
+            var st = liff.permission && await liff.permission.query('chat_message.write');
+            lastErr += ' | perm=' + (st && st.state);
+            if (st && st.state === 'prompt' && liff.permission.requestAll) { await liff.permission.requestAll(); }
+          } catch (e2) { lastErr += ' | permErr: ' + (e2 && e2.message || e2); }
+          await liff.sendMessages([{ type: 'text', text: msg }]); return 'sent';
+        }
+      }
+    } catch (e) { lastErr = (lastErr || '') + ' | send2: ' + (e && (e.code || '') + ' ' + (e.message || e)); }
   }
   var url = 'https://line.me/R/oaMessage/' + OA_ID + '/?' + encodeURIComponent(msg);
   try {
